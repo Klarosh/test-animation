@@ -1,0 +1,57 @@
+name: Render video
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: Folder under src/videos
+        required: true
+        default: 03_roblox_10s
+        type: string
+      mode:
+        description: Short test or complete preview
+        required: true
+        default: short
+        type: choice
+        options:
+          - short
+          - full
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: animated-shorts-kit/animated-shorts-kit/code
+    env:
+      VIDEO: ${{ inputs.episode }}
+      RENDER_MODE: ${{ inputs.mode }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: animated-shorts-kit/animated-shorts-kit/code/package-lock.json
+      - name: Validate episode
+        run: |
+          [[ "$VIDEO" =~ ^[a-zA-Z0-9_-]+$ ]] && test -d "src/videos/$VIDEO"
+      - name: Install dependencies
+        run: npm ci
+      - name: Install render browser
+        run: npx remotion browser ensure
+      - name: Render preview
+        run: |
+          args=()
+          if [ "$RENDER_MODE" = short ]; then
+            args+=(--frames=0-29)
+          fi
+          npx remotion render src/index.ts Preview out/preview.mp4 --gl=swangle --concurrency=1 --codec=h264 "${args[@]}"
+      - name: Save video
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-${{ inputs.episode }}-${{ github.run_number }}
+          path: animated-shorts-kit/animated-shorts-kit/code/out/preview.mp4
+          if-no-files-found: error
+          retention-days: 7
