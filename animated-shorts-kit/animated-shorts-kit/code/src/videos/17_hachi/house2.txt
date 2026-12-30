@@ -1,0 +1,25 @@
+const house=new T.Scene(),houseCam=new T.PerspectiveCamera(46,9/16,.1,120),lampA=new T.PointLight(0xffb56b,43,14),lampB=new T.PointLight(0x699dff,40,16)
+house.add(lampA,lampB,new T.HemisphereLight(0xffe4cc,0x392139,1))
+lampA.position.set(-2,4,2);lampB.position.set(2,4,2)
+function beam(x,y,z,w,h,d,col){
+let b=new T.Mesh(cube,new T.MeshLambertMaterial({color:col}));b.scale.set(w/2,h/2,d/2);b.position.set(x,y,z);house.add(b)}
+for(let i=-6;i<=6;i++){
+beam(i,3,-.1,.11,7,.23,0x37191a)
+beam(i,6,3,.14,.24,8,0x37191a)
+for(let j=0;j<7;j++)beam(i,.002,j,.978,.09,.982,(i+j)%2?0xb39c71:0xa99063)
+for(let j=0;j<5;j++)beam(i+j*.2,3,-.14,.025,6,.08,0x66352a)}
+for(let j=0;j<18;j++)beam(0,.36*j,-.13,13,.04,.09,0x673a25)
+for(let j of [0,4.7,5.6])beam(0,j,0,13,.19,.35,0x2e1417)
+beam(0,6.2,2,15,.2,10,0x4c251a)
+let paper=new T.Mesh(cube,new T.MeshBasicMaterial());paper.scale.set(7,3,.03);paper.position.set(0,3,-.22);house.add(paper)
+for(let i of [-1,1]){
+beam(i*1.9,2.7,1,.23,6,.26,0x422124)
+for(let j=0;j<4;j++)beam(i*1.9,.13+j*.13,1,.42-j*.04,.13,.42-j*.04,0x241115)}
+function houseView(t,night){
+paper.material.color.set(night?0x283356:0xeab77d)
+lampA.intensity=night?2:52;lampB.intensity=night?39:6
+houseCam.position.set(.48*S(t*1.8),2.94+.1*C(t),7.3+.28*C(t*2))
+houseCam.lookAt(0,1.85,0);renderer.render(house,houseCam)
+c.drawImage(renderer.domElement,-166,-450,872,1410)
+glow(night?445:104,260,400,night?'#5286ff44':'#ffb4537b')}
+

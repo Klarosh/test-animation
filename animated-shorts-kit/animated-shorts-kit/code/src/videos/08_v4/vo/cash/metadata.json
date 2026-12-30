@@ -1,0 +1,64 @@
+{
+  "Metadata": [
+    {
+      "Type": "WordBoundary",
+      "Data": {
+        "Offset": 1902910,
+        "Duration": 3316250,
+        "text": {
+          "Text": "Pagbukas",
+          "Length": 8,
+          "BoundaryType": "WordBoundary"
+        }
+      }
+    },
+    {
+      "Type": "WordBoundary",
+      "Data": {
+        "Offset": 6112080,
+        "Duration": 765410,
+        "text": {
+          "Text": "ko",
+          "Length": 2,
+          "BoundaryType": "WordBoundary"
+        }
+      }
+    },
+    {
+      "Type": "WordBoundary",
+      "Data": {
+        "Offset": 6877500,
+        "Duration": 3061250,
+        "text": {
+          "Text": "sampung",
+          "Length": 7,
+          "BoundaryType": "WordBoundary"
+        }
+      }
+    },
+    {
+      "Type": "WordBoundary",
+      "Data": {
+        "Offset": 9938750,
+        "Duration": 3699160,
+        "text": {
+          "Text": "milyong",
+          "Length": 7,
+          "BoundaryType": "WordBoundary"
+        }
+      }
+    },
+    {
+      "Type": "WordBoundary",
+      "Data": {
+        "Offset": 13892910,
+        "Duration": 3826660,
+        "text": {
+          "Text": "piso",
+          "Length": 4,
+          "BoundaryType": "WordBoundary"
+        }
+      }
+    }
+  ]
+}

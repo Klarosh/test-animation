@@ -1,0 +1,64 @@
+{
+  "Metadata": [
+    {
+      "Type": "WordBoundary",
+      "Data": {
+        "Offset": 1702080,
+        "Duration": 6130000,
+        "text": {
+          "Text": "Kinabukasan",
+          "Length": 11,
+          "BoundaryType": "WordBoundary"
+        }
+      }
+    },
+    {
+      "Type": "WordBoundary",
+      "Data": {
+        "Offset": 8913330,
+        "Duration": 961660,
+        "text": {
+          "Text": "may",
+          "Length": 3,
+          "BoundaryType": "WordBoundary"
+        }
+      }
+    },
+    {
+      "Type": "WordBoundary",
+      "Data": {
+        "Offset": 9875000,
+        "Duration": 3485410,
+        "text": {
+          "Text": "nakita",
+          "Length": 6,
+          "BoundaryType": "WordBoundary"
+        }
+      }
+    },
+    {
+      "Type": "WordBoundary",
+      "Data": {
+        "Offset": 13480830,
+        "Duration": 2043330,
+        "text": {
+          "Text": "akong",
+          "Length": 5,
+          "BoundaryType": "WordBoundary"
+        }
+      }
+    },
+    {
+      "Type": "WordBoundary",
+      "Data": {
+        "Offset": 15524160,
+        "Duration": 4687500,
+        "text": {
+          "Text": "maleta",
+          "Length": 6,
+          "BoundaryType": "WordBoundary"
+        }
+      }
+    }
+  ]
+}

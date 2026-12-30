@@ -1,0 +1,28 @@
+{
+  "Metadata": [
+    {
+      "Type": "WordBoundary",
+      "Data": {
+        "Offset": 2010830,
+        "Duration": 1648330,
+        "text": {
+          "Text": "Putang",
+          "Length": 6,
+          "BoundaryType": "WordBoundary"
+        }
+      }
+    },
+    {
+      "Type": "WordBoundary",
+      "Data": {
+        "Offset": 4483330,
+        "Duration": 3434160,
+        "text": {
+          "Text": "ina",
+          "Length": 3,
+          "BoundaryType": "WordBoundary"
+        }
+      }
+    }
+  ]
+}

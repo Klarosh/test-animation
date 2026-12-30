@@ -1,0 +1,28 @@
+{
+  "Metadata": [
+    {
+      "Type": "WordBoundary",
+      "Data": {
+        "Offset": 2199160,
+        "Duration": 0,
+        "text": {
+          "Text": "Ay",
+          "Length": 2,
+          "BoundaryType": "WordBoundary"
+        }
+      }
+    },
+    {
+      "Type": "WordBoundary",
+      "Data": {
+        "Offset": 3897910,
+        "Duration": 4005000,
+        "text": {
+          "Text": "gago",
+          "Length": 4,
+          "BoundaryType": "WordBoundary"
+        }
+      }
+    }
+  ]
+}

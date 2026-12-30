@@ -1,0 +1,34 @@
+let floorCanvas=document.createElement('canvas');floorCanvas.width=floorCanvas.height=512
+let brush=floorCanvas.getContext('2d')
+let seed5=57
+function rnd(){seed5=(Math.imul(1664525,seed5)+1013904223)>>>0;return seed5/4294967296}
+brush.fillStyle='#11151b';brush.fillRect(0,0,512,512)
+for(let i=0;i<8;i++)for(let j=0;j<8;j++){
+ let b=48+Math.floor(rnd()*13)
+ brush.fillStyle='rgb('+b+','+(b+8)+','+(b+16)+')';brush.fillRect(i*64,j*64,63,63)
+}
+for(let j=0;j<53000;j++){
+ brush.fillStyle=j%2?'#ffffff17':'#03060e33'
+ brush.fillRect(512*rnd(),512*rnd(),1+rnd()*4,1)}
+const ft=new T.CanvasTexture(floorCanvas);ft.wrapS=ft.wrapT=T.RepeatWrapping;ft.repeat.set(1,18);ft.colorSpace=T.SRGBColorSpace
+let pavement=new T.Mesh(new T.PlaneGeometry(3.52,86),new T.MeshPhongMaterial({map:ft,bumpMap:ft,bumpScale:.014,shininess:53,specular:0x414652}))
+pavement.rotation.x=-pi/2;pavement.position.set(0,.016,-19);rail.add(pavement)
+for(let j=-2;j<9;j++){
+ let z=-4*j
+ for(let s of [-1,1]){
+ let board=document.createElement('canvas');board.width=160;board.height=640
+ let p=board.getContext('2d');p.fillStyle=j%3===0?'#7a181a':'#132039';p.fillRect(0,0,160,640)
+ p.textAlign='center';p.fillStyle='#ffe5ac';p.font='bold 84px Arial';p.fillText(s>0?'02':'01',80,101)
+ p.fillRect(16,131,128,7);p.font='bold 89px "Yu Gothic"'
+ Array.from(s>0?'非常口':'新宿駅').forEach((a,k)=>p.fillText(a,80,250+107*k))
+ p.fillText(s>0?'→':'←',80,588)
+ let mt=new T.CanvasTexture(board);mt.colorSpace=T.SRGBColorSpace
+ let sign=new T.Mesh(new T.PlaneGeometry(.316,1.26),new T.MeshBasicMaterial({map:mt}))
+ sign.position.set(s*1.47,1.99,z+.225);rail.add(sign)
+ for(let k=0;k<3;k++)brick(s*(1.67+k*.09),3.76,z,.042,.055,4,'#7d6261')
+ for(let k=0;k<6;k++)brick(s*1.47,.22+.105*k,z+.224,.34,.044,.037,k%2?'#e7aa35':'#090b10')
+ brick(s*1.47,.09,z,.61,.15,.63,'#141521')
+ brick(s*1.47,3.6,z,.67,.12,.56,'#292d34')
+ lamp(s*1.28,2.9,z+.25,.03,.46,.06,'#f74123')
+ }}
+

@@ -1,0 +1,88 @@
+{
+  "Metadata": [
+    {
+      "Type": "WordBoundary",
+      "Data": {
+        "Offset": 1000000,
+        "Duration": 2250000,
+        "text": {
+          "Text": "That",
+          "Length": 4,
+          "BoundaryType": "WordBoundary"
+        }
+      }
+    },
+    {
+      "Type": "WordBoundary",
+      "Data": {
+        "Offset": 3375000,
+        "Duration": 5750000,
+        "text": {
+          "Text": "afternoon",
+          "Length": 9,
+          "BoundaryType": "WordBoundary"
+        }
+      }
+    },
+    {
+      "Type": "WordBoundary",
+      "Data": {
+        "Offset": 10875000,
+        "Duration": 875000,
+        "text": {
+          "Text": "he'd",
+          "Length": 4,
+          "BoundaryType": "WordBoundary"
+        }
+      }
+    },
+    {
+      "Type": "WordBoundary",
+      "Data": {
+        "Offset": 11875000,
+        "Duration": 1375000,
+        "text": {
+          "Text": "been",
+          "Length": 4,
+          "BoundaryType": "WordBoundary"
+        }
+      }
+    },
+    {
+      "Type": "WordBoundary",
+      "Data": {
+        "Offset": 13375000,
+        "Duration": 4250000,
+        "text": {
+          "Text": "visiting",
+          "Length": 8,
+          "BoundaryType": "WordBoundary"
+        }
+      }
+    },
+    {
+      "Type": "WordBoundary",
+      "Data": {
+        "Offset": 17750000,
+        "Duration": 1250000,
+        "text": {
+          "Text": "his",
+          "Length": 3,
+          "BoundaryType": "WordBoundary"
+        }
+      }
+    },
+    {
+      "Type": "WordBoundary",
+      "Data": {
+        "Offset": 19125000,
+        "Duration": 7625000,
+        "text": {
+          "Text": "grandparents",
+          "Length": 12,
+          "BoundaryType": "WordBoundary"
+        }
+      }
+    }
+  ]
+}

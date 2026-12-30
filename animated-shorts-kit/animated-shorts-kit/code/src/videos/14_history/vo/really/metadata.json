@@ -1,0 +1,16 @@
+{
+  "Metadata": [
+    {
+      "Type": "WordBoundary",
+      "Data": {
+        "Offset": 995000,
+        "Duration": 5321660,
+        "text": {
+          "Text": "Really",
+          "Length": 6,
+          "BoundaryType": "WordBoundary"
+        }
+      }
+    }
+  ]
+}

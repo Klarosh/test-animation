@@ -1,0 +1,31 @@
+const neon=[]
+function lamp(...args){neon.push(args)}
+for(let j=-3;j<17;j++){
+ let z=-j*4
+ for(let i of [-1,1]){
+ for(let p=0;p<2;p++){
+ brick(i*2.63,2.13,z+p*2,.055,.97,.045,'#0a111c')
+ lamp(i*2.658,2.48,z+p*2,.05,.038,1.36,'#ffe4a8')
+ brick(i*2.63,1.01,z+p*2,.05,.085,1.94,'#142136')}
+ brick(i*1.47,2.85,z+.24,.32,.88,.03,'#101625')
+ lamp(i*1.47,3.06,z+.27,.23,.12,.04,'#ff3119')
+ for(let f=0;f<4;f++)brick(i*1.47,2.85-f*.082,z+.273,.18,.035,.025,'#efdeb3')
+ brick(i*1.47,3.91,z,.82,.24,.58,'#171c25')
+ for(let p=0;p<4;p++)brick(i*(.86+.1*p),4.19,z,.055,.06,4,'#423442')
+ for(let f=0;f<32;f++){
+ brick(i*1.95,.032,z+f*.125,.23,.017,.04,'#664820')
+ lamp(i*(1.48+.25*S(f*17)),.027,z+f*.031,.3+.15*C(f),.006,.024,f%3?'#6c2521':'#312432')}
+ }
+ lamp(0,3.86,z,1.8,.12,.16,j%3?'#c8ecff':'#ff503c')
+ if(j%3==0){
+ brick(0,3.35,z,2.26,.51,.21,'#050913')
+ for(let x of [-.86,.86])brick(x,3.8,z,.04,.71,.04,'#253443')
+ const cv=document.createElement('canvas');cv.width=768;cv.height=160
+ let ctx=cv.getContext('2d');ctx.fillStyle='#070c15';ctx.fillRect(0,0,768,160);ctx.fillStyle='#ff9331';ctx.font='bold 74px "Yu Gothic", sans-serif';ctx.fillText('02   終電   23:59  →',25,109)
+ const board=new T.Mesh(new T.PlaneGeometry(2.2,.46),new T.MeshBasicMaterial({map:new T.CanvasTexture(cv)}));board.position.set(0,3.35,z+.12);rail.add(board)}
+}
+const lamps=new T.InstancedMesh(new T.BoxGeometry(),new T.MeshBasicMaterial(),neon.length)
+neon.forEach(([x,y,z,w,h,d,col],j)=>{lamps.setMatrixAt(j,new T.Matrix4().makeScale(w,h,d).setPosition(x,y,z));lamps.setColorAt(j,new T.Color(col))});rail.add(lamps)
+const cold=new T.PointLight(0xa4dcff,13,7),hot=new T.PointLight(0xff2715,11,6)
+rail.add(cold,hot,new T.HemisphereLight(0xaccdff,0x57344a,1.04))
+

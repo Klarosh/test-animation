@@ -1,0 +1,28 @@
+{
+  "Metadata": [
+    {
+      "Type": "WordBoundary",
+      "Data": {
+        "Offset": 2078750,
+        "Duration": 395000,
+        "text": {
+          "Text": "Eh",
+          "Length": 2,
+          "BoundaryType": "WordBoundary"
+        }
+      }
+    },
+    {
+      "Type": "WordBoundary",
+      "Data": {
+        "Offset": 2473750,
+        "Duration": 3157910,
+        "text": {
+          "Text": "ako",
+          "Length": 3,
+          "BoundaryType": "WordBoundary"
+        }
+      }
+    }
+  ]
+}

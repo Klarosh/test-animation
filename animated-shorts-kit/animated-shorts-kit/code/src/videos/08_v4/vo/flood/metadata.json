@@ -1,0 +1,40 @@
+{
+  "Metadata": [
+    {
+      "Type": "WordBoundary",
+      "Data": {
+        "Offset": 1825410,
+        "Duration": 2285000,
+        "text": {
+          "Text": "Flood",
+          "Length": 5,
+          "BoundaryType": "WordBoundary"
+        }
+      }
+    },
+    {
+      "Type": "WordBoundary",
+      "Data": {
+        "Offset": 5185410,
+        "Duration": 3763330,
+        "text": {
+          "Text": "Control",
+          "Length": 7,
+          "BoundaryType": "WordBoundary"
+        }
+      }
+    },
+    {
+      "Type": "WordBoundary",
+      "Data": {
+        "Offset": 9352080,
+        "Duration": 4704160,
+        "text": {
+          "Text": "Project",
+          "Length": 7,
+          "BoundaryType": "WordBoundary"
+        }
+      }
+    }
+  ]
+}

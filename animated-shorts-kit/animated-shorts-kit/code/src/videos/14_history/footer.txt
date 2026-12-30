@@ -1,0 +1,12 @@
+async function render(){
+ const face=new FontFace('Archivo','url('+font+')');await face.load();document.fonts.add(face);
+ let pending=Promise.resolve();for(const f of proof||Array.from({length:frames},(_,k)=>k)){
+ frame(f);const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.95));await pending;pending=fetch('frame',{method:'POST',body:blob})
+ }}
+render()
+
+
+
+
+
+

@@ -1,0 +1,89 @@
+const nightLane=(()=>{
+ const scene=new T.Scene(),camera=new T.PerspectiveCamera(70,9/16,.06,80)
+ scene.background=new T.Color('#1a2d47');scene.fog=new T.FogExp2('#354f69',.055)
+ scene.add(new T.HemisphereLight(0xb4d2ff,0x532936,1.14))
+ const moon=new T.DirectionalLight(0x98bfff,1.37);moon.position.set(5,9,-6);scene.add(moon)
+ const light=new T.PointLight(0xff3422,14,10);scene.add(light)
+ let seed=443,rand=()=>((seed=Math.imul(seed,16807)>>>0)/4294967296)
+ function texture(w,h,fn){
+  const el=document.createElement('canvas');el.width=w;el.height=h;fn(el.getContext('2d'),w,h)
+  const tex=new T.CanvasTexture(el);tex.colorSpace=T.SRGBColorSpace;return tex
+ }
+ const asphalt=texture(512,1024,(p,w,h)=>{
+ p.fillStyle='#1b2638';p.fillRect(0,0,w,h)
+ for(let i=0;i<25000;i++){p.fillStyle=rand()<.5?'#8aa4bf3a':'#0101195a';p.fillRect(rand()*w,rand()*h,rand()*7,1+rand())}
+ for(let j=0;j<14;j++){p.fillStyle='#02081a52';p.beginPath();p.ellipse(rand()*w,rand()*h,55*rand()+10,35*rand()+5,0,0,7);p.fill()}
+ })
+ asphalt.wrapT=T.RepeatWrapping;asphalt.repeat.y=7
+ const road=new T.Mesh(new T.PlaneGeometry(6,63),new T.MeshPhongMaterial({map:asphalt,shininess:29,specular:0x475979}))
+ road.rotation.x=-Math.PI/2;road.position.z=-24;scene.add(road)
+ const halo=texture(128,128,p=>{let g=p.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'white');g.addColorStop(.22,'#ffffff55');g.addColorStop(1,'#ffffff00');p.fillStyle=g;p.fillRect(0,0,128,128)})
+ const sheen=texture(256,512,(p,w,h)=>{
+ for(let i=0;i<3000;i++){let y=rand(),x=(rand()-.5)*(1.2-y)
+ p.fillStyle='rgba(255,255,255,'+(.28*(1-y)*Math.exp(-10*x*x))+')';p.fillRect(116+205*x,h*y,24*rand(),rand()*3)}
+ })
+ let lit=[],dark=[]
+ function cube(x,y,z,w,h,d,color,emit=false){(emit?lit:dark).push([x,y,z,w,h,d,color])}
+ const signs=['居酒屋','薬 局','入口','ラーメン','喫茶店'].map((words,i)=>new T.MeshBasicMaterial({map:texture(128,512,p=>{
+ p.fillStyle=i%2?'#f7c384':'#bf1623';p.fillRect(0,0,128,512);p.strokeStyle='#ffdfad';p.lineWidth=6;p.strokeRect(4,4,120,504)
+ p.textAlign='center';p.textBaseline='middle';p.font='bold 98px Yu Gothic';p.fillStyle=i%2?'#221220':'#fff2d3'
+ ;[...words].forEach((s,k)=>p.fillText(s,64,(k+.5)*512/words.length))
+ })}))
+ const lanternGeo=new T.SphereGeometry(1,16,12),lanternMat=new T.MeshBasicMaterial({color:0xffc781})
+ const wireMat=new T.LineBasicMaterial({color:0x090a12})
+ for(let s of [-1,1]){
+ for(let j=0;j<12;j++){
+ let z=-j*4.6+s*1.05,H=5+rand()*4
+ cube(s*4.7,H/2,z,4,H,4.58,j%2?'#343040':'#283141')
+ cube(s*2.5,.09,z,.77,.18,4.56,'#4a4650')
+ cube(s*2.08,.024,z,.06,.014,4.48,'#9a8d79')
+ cube(s*2.66,1.54,z,.16,2.8,3.8,'#16162a')
+ cube(s*2.39,3.04,z,.88,.22,4.58,'#17131b')
+ for(let k=0;k<20;k++)cube(s*2.53,.23+.134*k,z,.09,.041,3.83,'#52424b')
+ for(let k=0;k<4;k++){
+ cube(s*2.65,4.31,z-1.42+k*.94,.17,1.48,.79,rand()<.25?'#e59056':'#080e1b',true)
+ cube(s*2.35,3.71,z-1.42+k*.94,.54,.81,.052,'#171422')}
+ cube(s*2.43,3.31,z,.74,.13,4.3,'#101220')
+ cube(s*2.03,3.88,z,.08,.08,4.4,'#0e1621')
+ let x=s*1.99
+ if(j%2===0){
+ cube(x,3.12,z,.67,2.18,.25,'#150914')
+ let sign=new T.Mesh(new T.PlaneGeometry(.56,2.03),signs[(j+(s<0?1:0))%5])
+ sign.position.set(x,3.12,z+.14);scene.add(sign)
+ }else{
+ let lamp=new T.Mesh(lanternGeo,lanternMat);lamp.scale.set(.24,.41,.24);lamp.position.set(x,2.41,z);scene.add(lamp)
+ for(let k=0;k<9;k++)cube(x,2.04+k*.092,z,.035,.012,.48,'#842821')
+ cube(x,2.92,z,.12,.33,.12,'#0a0910')
+ }
+ const tint=j%2?0xff8c38:0xff201a
+ let sprite=new T.Sprite(new T.SpriteMaterial({map:halo,color:tint,transparent:true,opacity:.84,depthWrite:false,blending:T.AdditiveBlending}))
+ sprite.position.set(x,j%2?2.4:3.1,z+.29);sprite.scale.set(3.2,3.2,1);scene.add(sprite)
+ let reflection=new T.Mesh(new T.PlaneGeometry(1.94,4.53),new T.MeshBasicMaterial({map:sheen,color:tint,transparent:true,opacity:.9,depthWrite:false,blending:T.AdditiveBlending}))
+ reflection.rotation.x=-Math.PI/2;reflection.position.set(x*.76,.013,z+2.3);scene.add(reflection)
+ if(j%2===1){
+ cube(s*2.23,3.43,z+1.5,.135,6.86,.14,'#17101b')
+ cube(s*2.23,6.07,z+1.5,1.64,.12,.14,'#100e19')
+ for(let k=0;k<3;k++){
+ let pts=Array.from({length:15},(_,l)=>new T.Vector3(s*(1.51+k*.5),6.12-(.5+k*.18)*Math.sin(l*Math.PI/14),z+1.5-l*9.2/14))
+ scene.add(new T.Line(new T.BufferGeometry().setFromPoints(pts),wireMat))}
+ }
+ if(s===1&&j%3===2){
+ cube(2.29,1.17,z+1.15,.93,2,.82,'#b42333')
+ cube(2.29,1.59,z+1.57,.79,.87,.04,'#96bdda',true)
+ for(let k=0;k<18;k++)cube(1.98+k%6*.125,1.31+Math.floor(k/6)*.26,z+1.6,.085,.19,.03,['#ae1830','#ef9928','#305383'][k%3])
+ cube(2.29,.49,z+1.58,.59,.25,.04,'#130e18')
+ }
+ }}
+ for(let a of [lit,dark]){
+ let ob=new T.InstancedMesh(new T.BoxGeometry(),a===lit?new T.MeshBasicMaterial():new T.MeshLambertMaterial(),a.length)
+ a.forEach(([x,y,z,w,h,d,col],i)=>{ob.setMatrixAt(i,new T.Matrix4().makeScale(w,h,d).setPosition(x,y,z));ob.setColorAt(i,new T.Color(col))});scene.add(ob)}
+ return (t,d)=>{
+ camera.position.set(.18*Math.sin(t*.83),1.5+.026*Math.sin(5*t),-d)
+ camera.lookAt(0,.61,-d-10)
+ light.position.set(1.67,2.3,-d-3.1);light.intensity=11+3*Math.sin(7*t)+1.5*Math.cos(41*t)
+ web.render(scene,camera);c.drawImage(web.domElement,0,0,540,960)
+ for(let j=0;j<114;j++){let y=(j*47.19+t*(389+j*1.9))%1010-24,x=(j*143.32-y*.11+550)%570;line(x,y,x-1.7,y+16,'#cfebff31',.87)}
+ }
+})()
+function street(t,travel=0){nightLane(t,travel)}
+

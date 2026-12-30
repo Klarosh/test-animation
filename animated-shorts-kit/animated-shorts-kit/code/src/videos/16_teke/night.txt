@@ -1,0 +1,51 @@
+
+// Hair slips across the eyes and lifts as the jaw opens.
+const wisps=[]
+for(let s of [-1,1]){
+ for(let n=0;n<13;n++){
+ let p=group(skull,s*(27+7*n),126-n*1.5,91-3*n)
+ let q=n<5?88+n*21:200+47*S(n*14)
+ strand(p,[[0,0,0],[s*(11+1.4*n),-40,25],[s*(22+4*S(n)),-q*.63,47-2*n],[s*(26+18*C(n*7)),-q,36-2*n]],1.2+1.9*(1+C(n*3)), '#0c0812',24)
+ wisps.push({s,p,n})}
+ for(let n=0;n<5;n++){
+ let x=(35+9*n)*s
+ strand(skull,[[x,-4,113-n*3],[x-4*s,-24,109-n*3],[x+2*s,-48,102-n*3],[x+s*7,-62-n*4,95-n*4]],1.5,'#52000c',37)
+ }
+ for(let n=0;n<8;n++){
+ let tooth=mesh(jaw,new T.ConeGeometry(3.7,11+8*Math.abs(S(n)),9),'#dcae89')
+ tooth.position.set(s*(3+6*n),-21+n*n*.18,22);tooth.rotation.z=s*n*.055
+ }}
+const stain=group(skull)
+for(let i=-4;i<5;i++){
+ let x=i*11
+ strand(stain,[[x,-87,108],[x+2,-105,95],[x+5,-123+5*C(i),85],[x+2,-132+7*S(i),68]],2.4,'#7c0711',27)}
+function nightmare(t){
+ const snap=(a,l)=>ease(t,a,l),strike=Math.max(snap(3.65,.23)-snap(4.15,.1),snap(11.55,.18)-snap(12.3,.16),snap(20.45,.2)-snap(21.34,.12),snap(38.89,.26))
+ const cock=snap(7.2,.14)-snap(8.19,.31)+snap(24.67,.18)-snap(26.8,.34)+snap(37.91,.23)-snap(38.8,.14)
+ skull.rotation.z+=cock*.49+strike*.14*S(25*t)
+ skull.rotation.x+=.16*(1-strike)-.32*strike
+ skull.position.y-=17*(1-strike)
+ jaw.scale.y+=.26*strike+.25*cock
+ jaw.position.y=-69-11*strike
+ stain.visible=strike>.1||t>20
+ for(let {p,s,n} of wisps){p.rotation.z=s*(.09*S(t*4+n*.25)+.16*strike)-.21*cock}
+ for(let {iris,eye,i} of stares){
+ iris.position.x=-i*2+2*S(3*t)
+ iris.scale.x=iris.scale.y=.67-.32*strike+.07*C(t*6)
+ eye.scale.y*=.92+.22*cock
+ iris.visible=!(t>10.38&&t<11.51||t>25.15&&t<26.1)
+ }
+}
+function dread(t){
+ let shade=0
+ for(let [start,stop] of [[2.13,3.58],[6,7.24],[10.29,11.59],[17.56,18.43],[19.21,19.57],[20.21,20.5],[26.65,27.68],[31.27,32.86],[36.86,37.73]]){
+ if(t>start&&t<stop)shade=Math.max(shade,.8*ease(t,start,.15)*(1-ease(t,stop-.12,.12)))}
+ if(shade){box(0,0,540,960,'rgba(0,2,11,'+shade+')')}
+ if(t>29.36&&t<31.38){
+ c.save();c.globalAlpha=.74*ease(t,29.36,.39)*(1-ease(t,31.05,.31))
+ crawl(454,235,.74,t,.4);end()}
+ if(t>35.68&&t<36.84){
+ c.save();c.globalAlpha=.45*ease(t,35.68,.34)*(1-ease(t,36.45,.39))
+ glow(170,577,289,'#fa0b16ee');end()}
+}
+

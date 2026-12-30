@@ -1,0 +1,53 @@
+hook|Sa Pilipinas, lahat ng tao, pinanganak na may isang libong social credit points!|4|8|0
+warn|Kapag umabot ka sa zero…|-4|0|0
+portal|Ipapatapon ka sa Biring-an!|-5|12|0
+mano|Nagmano ka kay Lola?|1|11|.14
+plus|Plus fifty points!|4|14|.29
+plate|Yung huling Shanghai, gustong-gusto mo pa. Pero sabi mo, busog na 'ko!|7|7|.05
+share|Para may makain pa yung iba?|3|11|.22
+hundred|Plus one hundred points!|4|13|.3
+change|Yung sukli ni Mama, ginawa mong baon?|5|9|.19
+minus|Minus five hundred points!|2|2|.35
+price|Magkano raw po? Kuya, nakapaskil na nga yung presyo!|7|8|.14
+fine|Minus two hundred points!|6|2|.25
+hm|Nag-comment ka pa ng eyts em, kahit nasa caption na?|4|11|.18
+more|Minus three hundred points!|4|8|.36
+special|Pero siyempre… may exempted.|-2|0|.35
+gossip|Yung mga Marites sa 'min? Aba, may allowance pa!|4|9|.22
+agents|Official intelligence officers daw. O, di ba?|-5|0|.44
+sing|Yung kapitbahay naming alas singko pa lang ng umaga, kumakanta na sa videoke?|4|6|.64
+medal|National Artist!|-8|-1|.65
+me|Eh ako?|-5|11|.29
+one|Isa. Isang point na lang ang natira sa 'kin.|2|9|.22
+flash|Kasi, nung reunion, sabi ba naman ng tita ko…|4|6|.2
+aunt|Uy, Jepoy! Ba't ang taba mo na?|-4|6|.46
+reply|Eh kayo po, Tita?|-7|10|.48
+burn|Ba't hiwalay na kayo ng asawa n'yo?|0|10|.51
+drop||0|3|1.22
+aside|Tang ina. Akala ko, tanungan lang, eh!|2|0|.53
+bag|Kinabukasan, may nakita akong maleta.|4|6|.1
+cash|Pagbukas ko… sampung milyong piso!|-2|11|.31
+label|Tapos, eto yung nakasulat.|-5|1|.38
+flood|Flood Control Project.|-7|-2|.58
+hall|Binalik ko agad sa munisipyo.|4|8|.11
+hero|Sabi ko, ayos! Bayani na 'ko nito!|2|11|.41
+reward||0|3|1.08
+what|Ha?! Isa?!|-10|16|.4
+rant|Sampung milyon 'yung binalik ko. Isa lang?!|0|13|.29
+lola|Eh di sana, nagmano na lang ako kay Lola!|6|6|.41
+mayor|Teka lang. Yung mayor namin?|-2|2|.27
+rich|May nine hundred ninety-nine million social credit points!|-1|10|.38
+peek|Sinilip ko nga yung computer niya.|1|4|.18
+screen||0|3|2.65
+curse|Ah… putang ina.|-8|-1|.37
+theft|Pati ba naman points, kinukurakot n'yo?!|1|10|.47
+post|Pinicturan ko. Sabay post sa Facebook.|5|7|.26
+ban||0|3|2.12
+oops|Ay, gago!|3|14|.82
+city|Pagdating ko sa Biring-an… teka.|0|8|.29
+road|May kalsada!|-3|9|.19
+dry|Wala man lang baha!|-4|11|.21
+health|Libre pa sa ospital!|-4|12|.32
+wait|Sandali lang…|-8|0|.66
+punch|Putang ina!|-5|14|.19
+end|Dito pala napunta 'yung budget!|-2|12|1.2

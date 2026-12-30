@@ -1,0 +1,28 @@
+{
+  "Metadata": [
+    {
+      "Type": "WordBoundary",
+      "Data": {
+        "Offset": 954580,
+        "Duration": 4886250,
+        "text": {
+          "Text": "Assembly",
+          "Length": 8,
+          "BoundaryType": "WordBoundary"
+        }
+      }
+    },
+    {
+      "Type": "WordBoundary",
+      "Data": {
+        "Offset": 5954580,
+        "Duration": 6477080,
+        "text": {
+          "Text": "dismissed",
+          "Length": 9,
+          "BoundaryType": "WordBoundary"
+        }
+      }
+    }
+  ]
+}

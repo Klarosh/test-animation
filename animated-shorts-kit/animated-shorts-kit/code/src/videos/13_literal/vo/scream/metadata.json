@@ -1,0 +1,28 @@
+{
+  "Metadata": [
+    {
+      "Type": "WordBoundary",
+      "Data": {
+        "Offset": 990000,
+        "Duration": 3186250,
+        "text": {
+          "Text": "Oh",
+          "Length": 2,
+          "BoundaryType": "WordBoundary"
+        }
+      }
+    },
+    {
+      "Type": "WordBoundary",
+      "Data": {
+        "Offset": 6014580,
+        "Duration": 6985410,
+        "text": {
+          "Text": "sh",
+          "Length": 2,
+          "BoundaryType": "WordBoundary"
+        }
+      }
+    }
+  ]
+}

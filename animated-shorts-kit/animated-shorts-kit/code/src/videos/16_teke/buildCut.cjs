@@ -1,0 +1,40 @@
+const fs=require('fs'),read=f=>fs.readFileSync(f,'utf8')
+let v=read('v4.ts')
+function sub(a,b){if(!v.includes(a))throw Error(a);v=v.replace(a,b)}
+sub('if(t<.5){crawl(270,428,1.75+t*.7,20.83,.04)}else ','')
+sub('c.drawImage(grain,-23,0,600,960)','')
+sub('if(t>=4.2&&t<5.9){intro((t-4.2)*3.59);return}','')
+sub('const lamps=new',read('platform5.txt').replace('53000','9500')+'\nconst lamps=new')
+sub('function onTrack(t,z){',read('motion5.txt')+'\nfunction onTrack(t,z){')
+sub('if(!active)return','pools.forEach(p=>p.visible=active);portal.visible=active;if(!active)return')
+sub('beast.position.set(.075*S(2.4*t),.548,-z-dist+.038*S(t*16))',`
+ let step=steps(t)
+ beast.position.set(0,.555,-14+step*301*.00256)
+ rc.position.z=beast.position.z+dist
+ pools.forEach((p,j)=>{let a=arms[j].hand.position;p.position.set(a.x*.00256,.044,beast.position.z+a.z*.00256);p.material.opacity=Math.max(.06,1-(a.y+195)/75)})
+ portal.position.set(.37,1.28,beast.position.z-.84)
+ cold.position.z=rc.position.z-3.1;hot.position.z=rc.position.z-1.92`)
+sub('rc.position.x=.12*S(t*2.16)','rc.position.x=.19*S(t*1.7);rc.position.y=.38+.14*C(t*1.72)')
+sub('rc.rotation.z=.065*S(t*2)',`rc.rotation.z=.041*S(t*2)
+ if(t>=8.52&&t<10.19||t>=18.58&&t<19.28){
+ let i=t<12?1:-1
+ rc.position.set(i*.92,.133,beast.position.z+1.13+.32*C(t*3))
+ rc.lookAt(i*.28,.248,beast.position.z+.25);rc.rotation.z=.092*i}
+ if(t>=11.19&&t<11.68){rc.position.x=-.5;rc.position.y=.15;rc.lookAt(-.26,.2,beast.position.z+.35)}
+ `)
+sub('nightmare(t)\n}', 'nightmare(t);if(chasing(t))solve(t);expression(t)\n}')
+sub('glow(270,434,165,\'#9ccaff46\')','glow(270,434,140,\'#9ccaff16\')')
+sub('0xffdbbb,2.25','0xffc197,1.7')
+sub('0x80caff,3.7','0x80caff,4.6')
+sub('0x875765,.77','0x875765,.51')
+sub('0x57344a,1.04','0x57344a,.72')
+sub('0xa4d6ff,1.4','0xa4d6ff,1.06')
+sub('0xff3c29,1.28','0xff3c29,1.66')
+sub('new T.MeshPhongMaterial({color:col,shininess:shine,specular:shine>35?0x565656:0x191921,side:T.DoubleSide})','new T.MeshStandardMaterial({color:col,roughness:shine>35?.31:shine>20?.52:.74,metalness:0,side:T.DoubleSide})')
+sub('function frame(t,check)',read('passing.txt')+'\nfunction frame(t,check)')
+sub('if(t<2.13||t>=12.5&&t<17.5){','if(t>=4.2&&t<5.9){passing(t)}else if(t<2.13||t>=12.5&&t<17.5){')
+sub('person(266+15*S(t*8),855,1.94,t*1.64,false)','{if(t>=13.32&&t<14.13){at(274,437,1.28,.08*S(t*10));c.translate(-270,-410);portrait(4,false,0,false,.75);end()}else person(266+14*S(t*8),855,1.94,t*1.64,false)}')
+sub('if(t>=39.53','if(t>=39.53')
+sub('length:1200','length:2400');sub('frame(f/30','frame(f/60')
+fs.writeFileSync('cut.ts',v)
+fs.writeFileSync('cut.cjs',read('render4.cjs').replace('v4.ts','cut.ts').replace('Ep02-v4-picture','Chase-picture').replace('frames:1200','frames:2400').replace("'-framerate','30'","'-framerate','60'").replace(/const samples=.*/,'const samples=[.3,1.5,2.5,3.87,4.28,4.53,4.83,5.12,5.44,5.82,6.8,7.4,8.8,9.5,10.6,11.4,12.2,13,13.7,15,16,18,18.85,20.1,21,24,30,34,38,39.5].map(t=>Math.floor(t*60));'))

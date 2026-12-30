@@ -1,0 +1,129 @@
+const searches={
+ notme:['How to cheat without getting caught'],
+ lie:['How to lie convincingly'],
+ rule:['How to delete my search history'],
+ private:['How to turn on incognito mode'],
+ teacher:['Grade 5 math answers','What is 8 × 7?'],
+ future:['How to marry her without talking to her','Wedding venues near me','Baby names that start with J'],
+ principal:['How to become a millionaire','Teaching jobs in Canada','How to resign immediately'],
+ first:['How to edit old report cards','Can my son access my school records?'],
+ mom:['How to get rid of my husband legally']
+}
+let reveal=is('rule','private')?s+.7:a-.16
+let card=searches[id]&&reveal>=0
+const stressed=is('years','date','how','exam','grade','really','detention'),host=is('ask','choices','honest')
+let D=stressed?3.21:4.1,Y=1.27,X=0,az=(j%2?1:-1)*(.25-.45*e),el=.11-.2*e
+let role='kid',face=stressed?'wow':'smile',gesture:any={},x=0,z=0,y=0,turn=.09*wave,speaks=true
+let surprised=card&&!is('rule'),k=cl(a*3)
+if(is('exam','teacher','really','detention')){
+ role='mrsgreen';face=card?'worried':is('teacher')?'grin':'angry';Y=1.34
+ gesture={hands:{r:[-.47,1.22+.07*w,.4]}}
+}else if(is('see','like')){
+ role='maya';face='grin';speaks=is('like')
+ z=is('see')?-1.1+1.25*u:0
+ if(is('see')){gesture={walk:u*4};D=4.6;Y=1.09}
+ else gesture={wave:.84,waveT:t}
+}else if(is('principal','dismiss')){
+ role='ollie';face=card||is('dismiss')?'worried':'smile';D=4.75;Y=1.39
+ obj(0,.44,.47,1.21,.9,.44,'#72432c')
+ obj(0,.93,.47,1.34,.1,.55,'#d09354')
+ sign('PRINCIPAL',0,.71,.704,1.02,.21,ink,gold)
+ tube(.34,1.11,.47,.023,.38,chrome);ball(.34,1.32,.47,.09,.15,.1,ink)
+ if(!card&&s<1.1){
+ for(let d of [-1,1])toon(d<0?'nina':'kid',.71*d,1.25,'smile',false,pi+.16*d,-.41)
+ D+=1.22*(1-ease(s))
+ }
+}else if(is('grade','first')||is('edit')&&a>-.07||is('mom')&&card&&a<2.85){
+ role='mom';face=card?'worried':is('first')?'grin':'angry';Y=1.42;D=3.9;speaks=!is('edit')
+ if(is('edit')){
+ let h=ease((a+.1)*1.8)
+ gesture={hands:{r:[-.45,.74+.67*h,.28]}}
+ slipper(-.45,.69+.91*h,.37,.44+.21*wave,1.04);D=4.33-.64*h
+ }
+}else if(is('hide','search','mom')){
+ role='dad';face=is('mom')&&card?'wow':is('hide')?'grin':'smile'
+ Y=1.54;D=4.32;az=.18-.28*e
+ if(is('hide')){z=-1.12+1.12*ease(s);gesture={walk:4*ease(s),stride:1-ease(s)}}
+}else{
+ if(is('notme','lie','future'))face=card?'worried':is('notme')?'wow':'grin'
+ if(is('private')){face='worried';gesture={hands:{r:[-.33,1.72+.09*w,.06],l:[.33,1.76-.1*w,.04]}}}
+ if(is('worth','edit','honest'))face='grin'
+ if(is('dad')){turn=.61*e;gesture={look:.51*e}}
+ if(is('date')){
+ toon('maya',.55,-.24-.99*u,'worried',false,1.74+1.4*e,0,{walk:u*4})
+ x=-.34;D=4.86;turn=.58;gesture={hands:{l:[.5,1.31,.27]}}
+ }
+ if(is('future')){
+ toon('maya',.79,-.49,card?'wow':'smile',false,-.73)
+ D=5.06;X=.18;turn=card?-.02:.43
+ }
+ if(stressed)y=.084*pulse
+ if(host){D=4.46;Y=1.42;face=is('ask')?'wow':'grin';gesture={wave:is('honest')?.8:0,waveT:t,look:.15*wave}}
+}
+if(card){
+ Y=role==='kid'?1.42:role==='ollie'?1.64:role==='mom'?1.59:1.46
+ D=Math.max(4.34,D);el=.04;az=.13*sin(t*1.8)
+ gesture={...gesture,nod:-.23+.065*w,look:.26*sin(5*s),tilt:.07*wave}
+}
+toon(role,x,z,face,speaks,turn,y,gesture)
+if(role==='dad'){
+ let v=is('hide')?0:is('search')?ease(u*1.35):card?1-ease((a-2.82)*2.55):1
+ let head=actors.get(role+face).head
+ for(let d of [-1,1])head.add(obj(d*.326-.48*v,.06-1.44*v,.66+.55*v,.59,.34,.114,ink))
+ head.add(obj(-.48*v,.08-1.44*v,.66+.55*v,.24,.066,.07,ink))
+}
+let dist=D-(card?.23*ease(reveal):zoom)
+point(X,Y,0,dist,az,el)
+cam.rotateZ(.018*wave+(stressed?.047*sin(s*16)*Math.exp(-s*3):0)+(fx?.051*sin(46*a)*Math.exp(-3*a):0))
+r.render(scene,cam);g.drawImage(r.domElement,0,0,540,960)
+let shade=g.createRadialGradient(270,418,150,270,418,604);shade.addColorStop(0,'#22113700');shade.addColorStop(1,'#100e364f');g.fillStyle=shade;g.fillRect(0,0,540,960)
+function label(str,x,y,width,size,color){
+ g.fillStyle=color;g.textAlign='left';g.textBaseline='middle';g.font=size+'px Archivo';g.fillText(str,x,y,width)
+}
+function searchUI(list,dt){
+ const num=Math.min(list.length,1+Math.floor(dt/1.17)),age=dt-(num-1)*1.17
+ let rows=list.slice(0,num).map(v=>{
+ let parts=[v]
+ if(v.length>27){let i=v.lastIndexOf(' ',23);parts=[v.slice(0,i),v.slice(i+1)]}
+ return parts
+ })
+ let height=44+rows.reduce((n,r)=>n+11+28*r.length,0)+11
+ let accent='#61f3da'
+ g.save();g.translate(261+6*sin(4*t),332+4*wave);let scale=.88+.12*ease(dt*10)+.035*Math.exp(-age*6)*sin(age*25);g.scale(scale,scale)
+ panel(-238,-height+7,476,height,'#11112666',22);panel(-238,-height,476,height,ink,22)
+ panel(-15,-12,30,20,ink,6)
+ label('SEARCH HISTORY',-217,23-height,304,21,accent)
+ label('LIVE',157,23-height,60,18,pink)
+ let top=43-height
+ rows.forEach((r,i)=>{
+ let h=28*r.length+8
+ panel(-230,top,460,h,i===num-1?'#fff5c8':'#edf4ff',13)
+ g.lineWidth=3;g.strokeStyle=ink;g.beginPath();g.arc(-207,top+h/2-2,8,0,2*pi);g.moveTo(-201,top+h/2+4);g.lineTo(-194,top+h/2+11);g.stroke()
+ r.forEach((v,l)=>label(v,-182,top+19+l*28,398,25,ink))
+ top+=h+3
+ })
+ g.restore()
+}
+if(card)searchUI(searches[id],reveal)
+if(is('hide')&&a>.05)badge('0 SEARCHES',mint,154)
+if(fx&&a<.64){
+ let n=Math.min(2,Math.floor(a/.177))
+ for(let l=0;l<=n;l++){g.save();g.translate([115,393,260][l],is('honest')?[314,348,465][l]:[578,601,675][l]);g.rotate(l===1?.14:-.09);paint('HUSS!',0,0,l===2?65:47,l===1?pink:gold,282,10);g.restore()}
+}
+if(host){
+ badge('HOW COOKED ARE YOU?',gold,138)
+ if(!is('ask')){
+ const answers=['A   Completely safe','B   A little nervous','C   Moving to another country']
+ const active=is('honest')?-1:s<(q.words[3]?.[1]||1.3)?0:s<(q.words[8]?.[1]||2.7)?1:2
+ answers.forEach((v,i)=>{panel(32,554+i*59,454,52,i===active?mint:ink,15);label(v,50,581+i*59,413,29,i===active?ink:white)})
+ }
+}
+if(q.words.length&&s<q.dur+.065&&!is('choices')){
+ let n=Math.max(0,q.words.findLastIndex(v=>v[1]<=s+.035)),words=q.text.split(' '),idx=n-n%2
+ let text=words.slice(idx,idx+2).join(' ').toUpperCase()
+ if(is('edit'))text=n<2?'NUMBER ONE':n<4?'IN WHAT?':'PHOTOSHOP?!'
+ if(is('exam'))text=n<2?'WHO CHEATED':'ON THE EXAM?!'
+ paint(text,255,is('honest')?775:733,stressed?60:51,n>=words.length-2?gold:'white',448,11)
+}
+if(is('honest')&&a>.02)paint('COMMENT A, B OR C!',256,778,39,gold,446,9)
+}

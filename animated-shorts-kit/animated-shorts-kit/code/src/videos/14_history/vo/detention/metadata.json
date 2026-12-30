@@ -1,0 +1,16 @@
+{
+  "Metadata": [
+    {
+      "Type": "WordBoundary",
+      "Data": {
+        "Offset": 1020830,
+        "Duration": 8203330,
+        "text": {
+          "Text": "Detention",
+          "Length": 9,
+          "BoundaryType": "WordBoundary"
+        }
+      }
+    }
+  ]
+}

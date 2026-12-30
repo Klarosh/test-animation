@@ -1,0 +1,16 @@
+{
+  "Metadata": [
+    {
+      "Type": "WordBoundary",
+      "Data": {
+        "Offset": 2457910,
+        "Duration": 1656660,
+        "text": {
+          "Text": "Isa",
+          "Length": 3,
+          "BoundaryType": "WordBoundary"
+        }
+      }
+    }
+  ]
+}

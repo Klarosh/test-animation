@@ -1,0 +1,33 @@
+pig|You're such a pig!|8|3|.77|Jenny
+tail|Mom! Why do I have a tail?!|11|17|.08
+son|Oh, you son of a...|8|3|.01|Jenny
+dont|Don't finish that sentence!|14|19|.15
+rule|In my town, everything you say comes true.|10|10|.09
+back|I'm a boy again!|12|13|.56
+sis|Yeah. A brainless one.|3|9|.75|Aria
+brain|Bro! Come back! We've got a test!|15|15|.15
+teach|Where's your homework?|5|-8|.13|Jenny
+dog|My dog ate it?|3|9|.73
+bite|I don't even own a dog!|13|15|.13
+thick|You've got some thick skin, young man.|10|-8|.68|Jenny
+desk|Ma'am, my face needs its own desk.|10|9|.17
+crush|Then I tried flirting with my crush.|12|11|.09
+water|Girl, I'm drowning in your beauty.|5|5|.74
+flag|You're a walking red flag.|7|10|.72|Aria
+pole|I was a person five seconds ago!|15|19|.21
+idea|Wait. I can finally get rich!|12|13|.12
+money|I've got a million pesos!|6|16|.81
+rich|Easy money, baby!|6|14|.12
+save|I'll keep that safe for you, sweetheart.|9|2|.77|Jenny
+broke|And just like that, I'm broke again.|9|4|.16
+hair|You're turning my hair white!|9|5|.68|Jenny
+boil|You're making my blood boil!|7|7|.78|Jenny
+tea|Mom, relax! You're one whistle away from being a kettle!|16|16|.07
+fly|Go fly off to the moon!|7|7|.91|Jenny
+space|Finally. Somewhere Mom can't find me.|4|6|.49
+ping|One new message from Mom.|8|-4|.19|Aria
+follow|Wherever you go, I'll follow you.|-3|-5|1.21|Jenny
+scream|Oh, sh...|2|14|.42
+ask|If everything you said came true, what would you say first?|9|11|.18
+wish|My son loves doing chores!|10|4|.76|Jenny
+last|Mom! Seriously?!|5|19|.47

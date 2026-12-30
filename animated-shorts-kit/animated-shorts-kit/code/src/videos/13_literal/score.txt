@@ -1,0 +1,26 @@
+const b=run('ffmpeg',['-v','error','-i','vo/huss.mp3','-ar','24000','-ac','1','-f','f32le','-'])
+let sample=new Float32Array(b.buffer,b.byteOffset,b.length/4)
+sample=sample.slice(sample.findIndex(v=>Math.abs(v)>.004),sample.findLastIndex(v=>Math.abs(v)>.004))
+for(let q of story)if(q.fx){
+ let time=q.start+q.dur-.025
+ for(let n=0;n<3;n++){
+ let d=n===2?.29:.174,o=Math.round((time+n*.177)*R)
+ for(let k=0;k<d*R;k++)music[o+k]+=1.7*sample[Math.floor(sample.length*k/(d*R))]*Math.min(1,k/100,(d*R-k)/120)
+ hit(o/R,420+n*180,d,.041,89,9)
+ }
+ hit(time+.344,148,.42,.215,35,1)
+}
+for(let i=0;i*.213<at('space');i++){
+ let t=i*.213,h=[147,175,220,196,147,175,247,220][Math.floor(i/8)%8]
+ if(i%4===0){hit(t,h*.5,.37,.096);hit(t,121,.16,.123,41)}
+ if(i%4===2)hit(t,227,.107,.045,98,6)
+ if([1,4,6].includes(i%8))hit(t,h*(i%8===4?2.5:2),.154,.05)
+}
+for(let id of ['dont','bite','pole','broke','last','scream'])hit(at(id),133,.47,.17,37,2)
+for(let n=0;n<2;n++){hit(at('ping')-.21+n*.135,880+n*405,.4,.12);hit(at('bite')+.18*n,387,.135,.072,128,2)}
+for(let i=0;i<8;i++)hit(at('money')+1.55+i*.12,745+i*80,.27,.066)
+hit(at('tea')-.27,1180,.54,.073,1760)
+hit(at('space')-.84,122,.95,.15,870,4)
+hit(at('follow'),67,3.6,.126,112)
+for(let n=0;n<14;n++)hit(at('ask')+n*.385,[330,392,440,494][n%4],.29,.055)
+

@@ -1,0 +1,53 @@
+hook|Sa Pilipinas, lahat ng tao, pinanganak na may isang libong social credit points!|7|12|0
+warn|Kapag umabot ka sa zero…|-6|-6|0
+portal|Ipapatapon ka sa Biring-an!|-9|21|0
+mano|Nagmano ka sa lola mo?|2|18|.14
+plus|Plus fifty points!|6|25|.29
+plate|Sinabi mong busog ka na, kahit gusto mo pa ng Shanghai,|12|10|.05
+share|para may makakain yung iba?|5|18|.22
+hundred|Plus one hundred points!|7|24|.3
+change|Hindi mo binalik yung sukli ng nanay mo?|8|14|.19
+minus|Minus five hundred points!|4|-3|.35
+price|Tinatanong mo kung magkano ang isang produkto, kahit nakalagay na yung presyo?|11|12|.14
+fine|Minus two hundred points!|10|-2|.25
+hm|Nag-comment ka ng H M, kahit nasa caption na?!|6|20|.18
+more|Minus three hundred points!|7|12|.36
+special|Pero siyempre, may mga exempted.|-4|-6|.35
+gossip|Yung mga Marites sa barangay namin, may allowance pa!|6|14|.22
+agents|Official intelligence officers daw sila.|-8|-8|.44
+sing|Yung kapitbahay naming alas singko pa lang ng umaga, nagvi-videoke na…|7|8|.64
+medal|National Artist!|-14|-9|.65
+me|Ako?!|-9|20|.29
+one|Isang point na lang ang natitira sa akin!|3|14|.22
+flash|Kasi nung family reunion, tinanong ako ng tita ko…|6|6|.2
+aunt|O, bakit ang taba mo na?!|-7|6|.46
+reply|Eh kayo po?|-12|16|.34
+burn|Bakit hiwalay na kayo ng asawa niyo?!|0|16|.74
+drop||0|0|1.22
+aside|Tang ina, nagtatanungan lang naman kami ah!|4|-6|.53
+bag|Kinabukasan, may nakita akong maleta|7|6|.1
+cash|na may lamang sampung milyong piso!|-4|20|.31
+label|May nakasulat na…|-8|-4|.38
+flood|Flood Control Project.|-12|-12|.58
+hall|Binalik ko agad sa munisipyo.|6|11|.11
+hero|Akala ko naman magiging national hero na ako!|3|20|.41
+reward||0|0|1.08
+what|Isa?!|-17|32|.4
+rant|Sampung milyon binalik ko, isa lang?!|0|23|.29
+lola|Mas malaki pa pala makukuha ko kung nagmano na lang ako!|10|7|.41
+mayor|Pero napansin ko yung mayor namin.|-4|-3|.27
+rich|May nine hundred ninety-nine million social credit points!|-2|16|.38
+peek|Kaya sinilip ko yung computer niya.|2|2|.18
+screen||0|0|2.65
+curse|Ah, putang ina.|-13|-9|.37
+theft|Pati pala points natin kinukurakot!|2|16|.47
+post|Kaya pinicturan ko, at pinost sa Facebook.|9|9|.26
+ban||0|0|2.12
+oops|Ay, gago!|5|27|.82
+city|Pagdating ko sa Biring-an, nagulat ako!|0|13|.29
+road|May kalsada!|-5|14|.19
+dry|Walang baha!|-6|18|.21
+health|Libre ang ospital!|-6|22|.32
+wait|At higit sa lahat…|-13|-8|.66
+punch|Putang ina!|-9|26|.19
+end|Dito pala napunta yung budget!|-4|21|1.2

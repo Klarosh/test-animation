@@ -1,0 +1,61 @@
+const car=new T.Scene(),inside=new T.PerspectiveCamera(48,9/16,.02,50)
+car.background=new T.Color('#080e1a')
+function slab(x,y,z,w,h,d,color,rot=0){
+ let o=mesh(car,new T.BoxGeometry(w,h,d),color);o.position.set(x,y,z);o.rotation.x=rot;return o}
+slab(0,0,0,7,.05,8,'#293344')
+slab(0,1.4,-.58,7,3,.12,'#61687b')
+slab(0,1.65,-.49,6,1.24,.14,'#070c16')
+for(let i=-4;i<=4;i++){
+ let x=i*.56
+ slab(x,.49,-.15,.55,.11,.67,'#7c8492')
+ ball(car,x,.56,-.15,.282,.084,.38,'#72182b')
+ slab(x,.84,-.405,.542,.61,.14,'#711427',-.14)
+ for(let j=-3;j<=3;j++)slab(x+j*.065,.86,-.33,.008,.41,.015,'#962b39',-.14)
+ slab(x,.24,-.4,.034,.48,.084,'#1e2433')
+ slab(x,1.65,-.39,.033,1.02,.05,'#455269')
+ for(let j=1;j<6;j++)slab(x,.029,j*.53,.555,.005,.525,'#252c3e')
+}
+for(let i of [-1,1]){
+ ball(car,.72*i,1.2,.15,.025,1.6,.025,'#a6b2cd',53)
+ let z=.52
+ ball(car,.195*i,.286,z,.103,.314,.116,'#242338')
+ ball(car,.195*i,.55,z-.15,.112,.115,.22,'#282940')
+ ball(car,.195*i,.102,z+.046,.118,.093,.207,'#141424')
+ ball(car,.195*i,.053,z+.046,.117,.041,.214,'#58525a')
+ for(let j=0;j<4;j++)slab(.195*i,.18-j*.008,z+.113+j*.025,.127,.009,.015,'#978f91')
+}
+const lampC=new T.PointLight(0xffb67e,2,4),redC=new T.PointLight(0xff1936,1,3)
+lampC.position.set(.6,1.89,.77);redC.position.set(-.7,.65,.95)
+const bounce=new T.PointLight(0xffcc9e,1.48,2.1);bounce.position.set(-.36,.56,1.36);car.add(bounce);car.add(lampC,redC,new T.HemisphereLight(0xadcaff,0x26192a,.6))
+const under=group(car)
+for(let i of [-1,1]){
+ ball(under,i*.053,.28,.143,.026,.016,.014,'#fff4d2',-1)
+ ball(under,i*.053,.28,.159,.008,.011,.004,'#a60a13',-1)
+}
+const grip=group(car),fore=ball(car,0,0,0,.046,.22,.046,'#aa8a89')
+ball(grip,0,0,0,.068,.075,.03,'#ba9d97')
+let knuckles=[]
+for(let j=0;j<5;j++){
+ let g=group(grip,-.032,.05-j*.026,0)
+ ball(g,-.043,0,0,.059,.014,.014,'#cca59d')
+ let joint=group(g,-.09,0,0)
+ ball(joint,-.03,0,0,.041,.013,.014,'#b98981')
+ ball(joint,-.067,0,0,.017,.011,.011,'#431121')
+ knuckles.push(joint)}
+function cabin(t){
+ let dip=ease(t,31.2,1.82),lurch=ease(t,34.7,.64)
+ under.visible=t>32.86;fore.visible=grip.visible=t>34.74
+ grip.position.set(.04-.173*lurch,.31-.11*lurch,.15+.5*lurch)
+ connectCar(fore,new T.Vector3(.06,.32,.08),grip.position)
+ knuckles.forEach((o,j)=>o.rotation.y=-1.58*ease(t,35.24+.045*j,.25))
+ lampC.intensity=1.8+S(t*8)*.19-1.4*ease(t,31,.3)
+ redC.intensity=.32+.28*C(t*4)+lurch*.74
+ inside.position.set(.022*S(t*3),1.21-.79*dip,2.09-.3*dip-.17*lurch)
+ inside.lookAt(0,1.12-.78*dip,0)
+ web.render(car,inside);c.drawImage(web.domElement,0,0,540,960)
+ if(t<31.56){at(270,317+122*ease(t,29.2,.69)+310*ease(t,31.2,.36),1+.11*ease(t,30,1.6));c.translate(-270,-410);portrait(4,false,0,t>30&&t<30.53,.15);end()}
+ if(t>37.52)crawl(270,443,.52+1.55*ease(t,37.52,.48),t,.25)
+}
+function connectCar(o,a,b){o.position.copy(a).lerp(b,.5);o.scale.y=a.distanceTo(b)*.56;o.quaternion.setFromUnitVectors(yAxis,b.clone().sub(a).normalize())}
+
+

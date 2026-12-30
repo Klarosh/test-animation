@@ -1,0 +1,16 @@
+{
+  "Metadata": [
+    {
+      "Type": "WordBoundary",
+      "Data": {
+        "Offset": 2422910,
+        "Duration": 1373750,
+        "text": {
+          "Text": "Ako",
+          "Length": 3,
+          "BoundaryType": "WordBoundary"
+        }
+      }
+    }
+  ]
+}

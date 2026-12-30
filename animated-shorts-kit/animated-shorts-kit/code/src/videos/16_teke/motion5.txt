@@ -1,0 +1,47 @@
+function steps(t){
+ let h=t<5?t-2.13:t<17?t-5.9:t-17.5
+ return t<5?h*1.21+.125*h*h:t<17?h*1.33+.032*S(4*h):h*1.19+.11*h*h
+}
+function solve(t){
+ let q=steps(t),phase=2*pi*q,load=S(phase-.62)
+ let bob=8*C(2*phase-.7)
+ chest.position.set(24*load,-99+bob,-101)
+ chest.rotation.set(.06*S(phase*2),.21*C(phase),-.12*load)
+ skull.position.set(16*S(phase-.88),6+bob*.68+3*S(3*t),28+9*C(phase*2-1))
+ skull.rotation.z+=.042*load
+ for(let {i,upper,lower,hand,elbow} of arms){
+ let cycle=q+(i<0?.5:0),u=cycle-Math.floor(cycle)
+ let r=Math.max(0,(u-.59)/.41),flight=S(pi*r)**2
+ let z=221+301*(ease(r,0,1)-u)
+ hand.position.set(i*(146+28*flight),-195+78*flight,z)
+ hand.rotation.set(-.35*flight,-i*(.15+.12*flight),i*.1*flight)
+ hand.children.slice(1).forEach((f,j)=>f.rotation.x=flight*(.53+.13*C(j)))
+ let a=new T.Vector3(i*111+21*load,-81+bob+12*i*load,-45-i*26*C(phase))
+ let d=hand.position.clone().sub(a),len=d.length();d.normalize()
+ let dir=new T.Vector3(i*.96,-.54+flight*.67,-.32)
+ dir.addScaledVector(d,-dir.dot(d)).normalize()
+ elbow.position.copy(a).lerp(hand.position,.5).addScaledVector(dir,Math.sqrt(Math.max(0,171**2-len*len/4)))
+ elbow.position.y=Math.max(-181,elbow.position.y)
+ connectBone(upper,a,elbow.position);connectBone(lower,elbow.position,hand.position)
+ }
+}
+const pools=[-1,1].map(()=>{let a=blot.clone();a.material=blot.material.clone();a.scale.set(.18,.19,1);rail.add(a);return a})
+const portal=new T.PointLight(0xff6335,4.3,3.5);rail.add(portal)
+function expression(t){
+ let pulse=(a,l)=>Math.exp(-(((t-a)/l)**2))
+ let stare=pulse(7.42,.42)+pulse(25.6,.78)+pulse(38.41,.49)
+ let gasp=pulse(3.82,.26)+pulse(20.83,.25)+pulse(39.32,.35)
+ let dart=ease(t,23.87,.11)-ease(t,24.39,.09)
+ for(let {i,eye,brow,iris} of stares){
+ eye.rotation.z+=i*(.2*stare-.1*gasp)
+ eye.scale.y*=1-.53*stare+.24*gasp-.86*pulse(6.37,.054)
+ brow.position.y=44-11*stare+10*gasp
+ iris.position.x+=12*dart-i*2*stare
+ iris.position.y=4*C(t*2)-4*stare
+ }
+ jaw.rotation.z=.11*stare
+ jaw.scale.x+=.25*stare
+ jaw.position.y-=11*gasp
+ skull.rotation.y+=dart*.31
+}
+

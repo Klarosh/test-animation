@@ -1,0 +1,103 @@
+{
+  "name": "Paano-Kung-Naririnig-ng-Lahat-ang-Iniisip-Mo",
+  "seconds": 26,
+  "proof": [
+    0,
+    26,
+    49,
+    102,
+    153,
+    233,
+    295,
+    362,
+    423,
+    471,
+    515,
+    550,
+    621,
+    685,
+    720,
+    776
+  ],
+  "voices": {
+    "kid": "fil-PH-AngeloNeural",
+    "teacher": "en-US-AvaMultilingualNeural",
+    "peer": "en-US-AndrewMultilingualNeural"
+  },
+  "lines": [
+    [
+      "absent",
+      "kid",
+      0.06,
+      1.46,
+      "Buti wala si Ma’am.",
+      "thought"
+    ],
+    [
+      "behind",
+      "teacher",
+      1.52,
+      2.58,
+      "Nandito ako."
+    ],
+    [
+      "quiet",
+      "kid",
+      3,
+      4.87,
+      "Wag mag-isip. Wag mag-isip.",
+      "thought"
+    ],
+    [
+      "hear",
+      "peer",
+      5.17,
+      6.99,
+      "Naririnig pa rin namin."
+    ],
+    [
+      "check",
+      "peer",
+      7.69,
+      8.98,
+      "Okay ka lang?"
+    ],
+    [
+      "smile",
+      "kid",
+      9.44,
+      11.01,
+      "Kalma. Ngiti lang.",
+      "thought"
+    ],
+    [
+      "okay",
+      "kid",
+      11.82,
+      12.84,
+      "Okay lang."
+    ],
+    [
+      "lesson",
+      "teacher",
+      13.49,
+      15.54,
+      "Sige, balik tayo sa lesson."
+    ],
+    [
+      "lessonThink",
+      "teacher",
+      17.18,
+      19.08,
+      "Ano nga ulit yung lesson?",
+      "thought"
+    ],
+    [
+      "same",
+      "peer",
+      20.58,
+      21.85,
+      "Kami rin, Ma’am."
+    ]
+  ]
+}

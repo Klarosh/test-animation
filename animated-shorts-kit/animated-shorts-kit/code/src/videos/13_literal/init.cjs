@@ -1,0 +1,5 @@
+const fs=require('fs')
+let r=fs.readFileSync('record.cjs','utf8').replace('for(const [i,row]',"lines.push('huss|Huss!|8|-6|0|Guy');for(const [i,row]").replace(/'fil-PH-'.*?'Neural'/,"'en-US-'+(row.split('|')[5]||'Guy')+'Neural'")
+fs.writeFileSync('record.cjs',r)
+let a=fs.readFileSync('render.cjs','utf8').replace('Life-Ads-v3','Every-Word-Comes-True-EN').replace(/const samples=.*/,"const samples=story.flatMap((q,i)=>[.42,...(q.fx?[.92]:[])].map(k=>Math.floor(30*(q.start+k*((story[i+1]?.start||frames/30)-q.start)))));").replace('tile=8x3','tile=9x6:nb_frames=46')
+fs.writeFileSync('render.cjs',a)

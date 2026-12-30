@@ -1,0 +1,26 @@
+const chasing=t=>(t>=2.13&&t<4.2)||(t>=5.9&&t<12.5)||(t>=17.5&&t<21.5)
+const shadowTex=document.createElement('canvas');shadowTex.width=shadowTex.height=128
+let sh=shadowTex.getContext('2d'),shadeTex=sh.createRadialGradient(64,64,3,64,64,64);shadeTex.addColorStop(0,'#000000f9');shadeTex.addColorStop(1,'#00000000');sh.fillStyle=shadeTex;sh.fillRect(0,0,128,128)
+let blot=new T.Mesh(new T.PlaneGeometry(2.2,2.6),new T.MeshBasicMaterial({map:new T.CanvasTexture(shadowTex),transparent:true,depthWrite:false}));blot.rotation.x=-pi/2;rail.add(blot)
+let kiss=new T.PointLight(0xff3c29,1.28,2.6),moon=new T.PointLight(0xa4d6ff,1.4,3.1)
+rail.add(kiss,moon)
+function onTrack(t,z){
+ let active=chasing(t)
+ kiss.visible=moon.visible=blot.visible=active
+ if(!active)return
+ let dist=t<4.2?3.55-2.43*ease(t,2.1,2):t<8.5?2.45-1.29*ease(t,5.9,2.6):t<12.5?1.47+.18*C(t*1.88):4.94-2.12*ease(t,17.52,1.84)-1.31*ease(t,19.49,.76)-.46*ease(t,20.45,.67)
+ animateBeast(t)
+ rail.add(beast);beast.visible=true;beast.scale.setScalar(.00256)
+ beast.position.set(.075*S(2.4*t),.548,-z-dist+.038*S(t*16))
+ blot.position.set(beast.position.x,.041,beast.position.z)
+ kiss.position.copy(beast.position).add(new T.Vector3(.74,.09,.5));moon.position.copy(beast.position).add(new T.Vector3(-.55,.63,.72))
+ rc.position.x=.12*S(t*2.16)
+ rc.lookAt(beast.position.x,.46,beast.position.z)
+ rc.rotation.z=.065*S(t*2)
+}
+function offTrack(){
+ if(beast.parent!==rail)return
+ stage.add(beast);beast.visible=false;beast.scale.setScalar(1);beast.position.set(0,0,0)
+}
+
+

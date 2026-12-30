@@ -1,0 +1,12 @@
+hook|Bumili ako ng kendi. Ang isinukli sa akin, sampung minuto ng buhay ko!|5|8
+shop|Alas siyete na. Late na naman ako sa klase.|4|3
+aunt|Iho, pindutin mo lang 'yang barya.|0|4
+click|Pagpindot ko, naging alas sais singkuwenta ulit!|5|9
+plan|Teka. Kung bibili ako ng anim na kendi, may isang oras pa akong tulog!|6|5
+sleep|Kaya ayun, umuwi ako. Sarap ng tulog ko.|1|-2
+wake2|Pagmulat ko, maliwanag na. Pero bakit may bigote na ako?|4|9
+paper|Saka ko lang binasa 'yung resibo.|0|0
+fine|Sa bawat sampung minutong ibabalik, isang taon ang kapalit.|-4|-5
+math|Anim na taon ang tinanda ko!|5|10
+end|Pagdating ko sa school, pinapasok agad ako ng guard.|4|2
+sir|Good morning, Sir! Kayo po ba 'yung bagong principal?|0|-8

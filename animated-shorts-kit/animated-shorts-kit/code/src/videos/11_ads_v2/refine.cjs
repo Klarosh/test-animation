@@ -1,0 +1,16 @@
+const fs=require('fs')
+let f=fs.readFileSync('film.ts','utf8').replace('stop?.76:far?-.52:.32','stop?-.47:far?-.52:-.18').replace('wave:main&&stop?', 'hands:main&&stop?{r:[-.44,1.29+.13*pulse,.29]}:undefined,wave:main&&stop?')
+.replace('cam.fov=stop?60:76;',`if(is('ride')||is('wait')&&u<.43){
+ cam.fov=61;cam.updateProjectionMatrix()
+ cam.position.set(.15*wave,h+1.13,-3.92+1.42*(is('ride')?(u-.56)/.44:u/.43))
+ cam.lookAt(-.18,h+.78,.1)
+ actor('ollie',-.5,2.12,'smile',0,{sit:1},h+.19)
+ obj(0,h+.54,2.02,2.4,1,.18,teal)
+ sign('BARYA LANG PO',0,h+1.35,1.9,1.43,.19,gold,ink)
+ }else{
+ cam.fov=stop?65:76;`).replace('cam.rotateZ(.033*wave)','cam.rotateZ(.033*wave)}').replace("if(is('wait'))adbar","if(is('wait')&&u>.43)adbar").replace('30*(1-u)','30*(1-u)/.57').replace("if(is('far')&&u>.53)badge('LAGPAS NA!',gold,164)","if(is('far')&&u>.53)badge('LAGPAS NA!',gold,109)")
+fs.writeFileSync('film.ts',f)
+let m=fs.readFileSync('mix.cjs','utf8').replace("id==='ride'?.51:id==='far'?.33","id==='ride'?.85:id==='far'?.56").replace("id==='far'?.56:0","id==='far'?.56:id==='yes'?.2:0")
+fs.writeFileSync('mix.cjs',m)
+let r=fs.readFileSync('render.cjs','utf8').replace(/const samples=.*/, "const samples=[9,10,11,12].flatMap(i=>[.05,.28,.48,.64,.88].map(u=>Math.round(30*(story[i].start+u*(story[i+1].start-story[i].start)))));").replace('tile=7x3','tile=5x4')
+fs.writeFileSync('check.cjs',r)

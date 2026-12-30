@@ -1,0 +1,13 @@
+0|3|Whatever you do... don't let her pick you.|Andrew
+3|6|It started at my grandparents' house.|Brian
+6|8|Wait... how tall is she?|Brian
+8|10|Oh, God. She saw you?|Jenny
+10|12|Stay here. Till morning.|Guy
+12|14|It's Grandpa. Open up.|Guy
+14|16|Then I heard her laugh.|Brian
+16|19|At dawn, they rushed me out of the village.|Brian
+19|22|Hey. Look at me. Eyes shut.|Christopher
+22|25|We passed the last statue. Silence.|Brian
+25|27|The statue... it broke.|Jenny
+27|30|Grandma? I can hear her.|Brian
+30|31|Poh.|Guy

@@ -1,0 +1,28 @@
+exam|Who cheated on the exam?!|11|-6|.04|Jenny
+notme|Not me, ma'am!|12|17|1.65
+really|Really?|1|-8|.17|Jenny
+lie|That's not mine!|8|14|1.41
+rule|In this town, everyone's search history floats above their head.|11|10|.09
+private|And unfortunately, there's no incognito mode.|8|9|.24
+teacher|I've been teaching for twenty years. I know everything!|7|-7|2.85|Jenny
+years|Twenty years?!|2|17|.1
+detention|Detention.|-4|-9|.06|Jenny
+worth|Worth it.|0|6|.34
+see|Then I saw my crush walking towards me.|10|10|.13
+like|Hey! Do you like anyone?|6|9|.13|Aria
+future|Nah. I'm focused on my future.|6|8|4.18
+date|We haven't even picked a date yet!|13|18|.29
+principal|Students! Education is more important than money!|7|-6|3.93|Christopher
+dismiss|Assembly dismissed.|10|-9|.32|Christopher
+grade|Why are your grades so low?!|7|5|.07|Jenny
+first|When I was your age, I was always number one!|9|4|3.3|Jenny
+edit|Number one in what? Photoshop?!|9|15|.93
+dad|Wait. What about Dad?|6|10|.25
+hide|I have nothing to hide.|2|-9|1.05|Guy
+how|How?!|1|18|.09
+search|Son, I don't search.|0|-9|.25|Guy
+know|Then how do you know everything?|11|14|.19
+mom|I ask your mother.|-3|-9|3.49|Guy
+ask|If your search history appeared above your head, how cooked would you be?|9|10|.31
+choices|A, completely safe. B, a little nervous. Or C, moving to another country?|12|9|.22
+honest|Be honest. We already know.|5|6|.97

@@ -1,0 +1,112 @@
+import captions from './captions.json'
+const rail=new T.Scene(),rc=new T.PerspectiveCamera(72,9/16,.05,85)
+rail.fog=new T.FogExp2(0x19283a,.056);rail.background=new T.Color(0x142235)
+const blocks=[]
+function brick(x,y,z,w,h,d,col){blocks.push([x,y,z,w,h,d,col])}
+brick(0,-.09,-19,10,.17,88,'#263141')
+brick(0,4.4,-19,11,.24,88,'#111322')
+for(let i=-6;i<36;i++){
+ let z=-2*i
+ brick(0,.005,z,9,.01,.026,'#070916')
+ for(let side of [-1,1]){
+ brick(side*2,.02,z,.36,.015,2,'#d59235')
+ brick(side*1.78,.021,z,.04,.02,2,'#f1c970')
+ brick(side*3.27,1.73,z,1.1,3.5,1.99,side==1?'#657483':'#1a2031')
+ brick(side*2.7,2.13,z,.05,1,1.62,side==1?'#091624':'#290f19')
+ brick(side*2.69,1.33,z,.06,.21,2,'#bd2028')
+ brick(side*2.66,2.56,z,.06,.044,1.49,'#a3b099')
+ if(i%2==0){
+ brick(side*1.47,2.17,z,.34,4.34,.41,'#4c5362')
+ brick(side*1.47,1.54,z,.36,.52,.43,'#9a1a24')
+ brick(side*1.47,.23,z,.46,.46,.49,'#101521')
+ brick(side*1.47,3.1,z+.23,.21,.12,.045,'#ff391f')
+ }}
+ if(i%2==0){
+ brick(0,4.05,z,2.8,.24,.21,'#080811')
+ brick(0,3.88,z,1.8,.11,.15,i%6?'#f4ebde':'#ff412e')
+ for(let j=0;j<10;j++)brick(.25*S(i+j),.021,z+j*.07,.32+.24*S(j),.012,.029,i%6?'#50596b':'#762430')
+ }}
+const boxes=new T.InstancedMesh(new T.BoxGeometry(),new T.MeshBasicMaterial(),blocks.length)
+blocks.forEach(([x,y,z,w,h,d,col],j)=>{boxes.setMatrixAt(j,new T.Matrix4().makeScale(w,h,d).setPosition(x,y,z));boxes.setColorAt(j,new T.Color(col))});rail.add(boxes)
+function station(t,z,low=false){
+ rc.position.set(.12*S(t*9),low?.44:1.42+.048*S(t*18),-z);rc.lookAt(0,low?.48:1.02,-z-8);rc.rotation.z=.035*S(t*9)
+ web.render(rail,rc);c.drawImage(web.domElement,0,0,540,960)
+ for(let sign of [-1,1])glow(270+sign*240,290,210,'#ff1d1542')
+ for(let j=0;j<72;j++){let x=(j*47+18*C(t+j))%540,y=(j*79+t*53)%960;oval(x,y,1,1.6,'#ffcf8a66')}
+ glow(270,434,165,'#9ccaff46')
+}
+const beast=group(stage),skull=group(beast,0,0,0),arms=[]
+ball(beast,0,-91,-98,126,103,137,'#20283c')
+ball(skull,0,16,-35,157,163,116,'#0d0a13')
+ball(skull,0,-6,0,132,139,112,'#b5a4a0')
+for(let i of [-1,1]){
+ for(let j=0;j<4;j++)strand(skull,[[i*92,111,j*21],[i*(116+j*8),30,65],[i*(138+j*7),-125,64],[i*(152+j*12),-193,86]],17,'#100d18')
+ let eye=ball(skull,i*56,0,102,40,34,17,'#1a0a19');eye.rotation.z=i*.22
+ ball(skull,i*56,0,120,12,15,4,'#ffead5',-1);ball(skull,i*56,0,124,5,7,2,'#9c0912')
+ let arm=group(beast,i*103,-98,-27)
+ ball(arm,i*51,-26,0,36,88,42,'#23263e').rotation.z=i*.88
+ ball(arm,i*76,-80,73,31,31,92,'#a18e87')
+ for(let j=0;j<5;j++)ball(arm,i*(48+j*14),-92,166,8,11,38+7*C(j),'#c3a69b')
+ arms.push(arm)
+}
+for(let i=-5;i<=5;i++){let lock=ball(skull,i*22,105-4*Math.abs(i),88-i*i*1.9,22,65+16*S(i*4),24,'#100c18');lock.rotation.z=.22*S(i)}
+let jaw=group(skull,0,-65,100)
+ball(jaw,0,0,0,42,35,11,'#330915')
+ball(jaw,0,0,3,38,32,11,'#040208')
+for(let i=-3;i<=3;i++)ball(jaw,i*9,21-i*i,13,4,7,3,'#ecd4b7')
+beast.visible=false
+function crawl(x,y,k,t,tilt=0){
+ models.forEach(r=>r.root.visible=false);beast.visible=true
+ skull.rotation.z=tilt+.1*S(t*12);skull.rotation.y=.18*S(t*6);skull.position.y=10*C(t*17)
+ arms.forEach((o,i)=>{o.position.y=-92+26*S(t*14+i*pi);o.rotation.y=.22*S(t*14+i*pi)})
+ jaw.scale.y=t>37.7?1+.41*S(t*23):.8+.18*C(t*8)
+ key.position.set(-3,4,4);fire.position.set(270,-20,122)
+ web.render(stage,lens);beast.visible=false
+ at(x,y,k);c.drawImage(web.domElement,-360,-440,720,880);end()
+}
+function textLine(w,y,col,size=43){c.textAlign='center';c.font=size+'px Archivo';c.strokeStyle=ink;c.lineWidth=6;c.strokeText(w,270,y,486);c.fillStyle=col;c.fillText(w,270,y,486)}
+function panel(x,w){box(x,0,w,960,grad(x,0,x+w,0,'#111725','#667283','#212c40'));box(x+18,164,w-36,439,'#050712');box(x,660,w,57,'#941322');box(x+18,183,w-36,394,'#1c3041')}
+function frame(t,check){
+ if(check){if(!Number.isFinite(t))throw Error('time');return}
+ time=t
+ if(t>=4.2&&t<5.9){intro((t-4.2)*3.59);return}
+ if(t<21.5){
+ let low=t>=8.5&&t<12.5||t>=17.5
+ station(t,(4*t)%24,low)
+ if(t<2.13||t>=12.5&&t<17.5){
+ if(t<1.08||t>=12.5&&t<15.48)person(266+26*S(t*8),855,1.94,t*1.64,false)
+ else if(t<2.13){at(270,420,1.24,.09*S(t*12));c.translate(-270,-410);portrait(4,false,0,false,.88);end()}
+ else {let q=ease(t,15.48,2)*166;panel(-235+q,270);panel(505-q,270);textLine('終電   LAST TRAIN',117,'#ffb040',29)}
+ }else{
+ let k=t<4.2?.42+1.77*ease(t,2.14,2.12):t<8.5?.61+.49*ease(t,5.9,2.6):t<11.2?1.4:.96+.25*S(t*14)
+ if(t>=17.5)k=t<19.5?.45:t<20.55?.9:1.78
+ crawl(270+24*S(t*6),430+32*S(t*12),k,t,t>6&&t<8.5?.36:0)
+ if(t>=11.2&&t<12.5)textLine('TEKE',725,'#ff432c')
+ }
+ }else if(t<29.2){
+ let drift=Math.max(0,t-26.48)**2*240
+ station(t,3);crawl(224-drift,431,.87,t,.34)
+ let d=236*(1-ease(t,21.65,2.19))
+ for(let i of [-1,1]){at(270,0,1);c.scale(i,1);box(d,0,290,173,'#364153');box(d,596,290,380,grad(0,596,0,950,'#54677a','#111524'));box(d,650,290,42,'#9a1724');box(d-9,0,18,960,'#0b0d15');box(d+242,0,41,960,'#1a2434');end()}
+ box(0,173,540,423,'#669fbc26');textLine('終電   LAST TRAIN',119,'#ffb440',28)
+ }else{
+ box(0,0,540,960,grad(0,0,0,960,'#1d344c','#03040c','#39455c'))
+ let down=ease(t,31.35,2.55)
+ at(0,-286*down,1)
+ for(let j=-1;j<4;j++){let x=j*195;box(x,65,189,477,grad(x,0,x+189,0,'#380f1e','#922236','#490f20'));box(x,511,189,96,'#712235')}
+ box(0,605,540,32,'#88939c')
+ if(t<31.6){at(270,317+122*ease(t,29.2,.69),1+.11*ease(t,30,1.6));c.translate(-270,-410);portrait(4,false,0,t>30&&t<30.53,.15);end()}
+ end()
+ if(t>=31.6){
+ for(let x of [125,402]){box(x-53,475,106,321,grad(x-53,0,x+53,0,'#11121e','#35384b','#10111e'));oval(x,795,74,51,ink)}
+ if(t>33)for(let x of [235,299]){oval(x,456,19,13,'#fff4d4');oval(x,456,6,8,'#840613')}
+ if(t>34.75){let u=ease(t,34.75,.62);line(266,496,141,486+221*u,'#96767a',55);for(let j=0;j<5;j++)line(150,473+j*12+221*u,68+7*j,486+j*12+221*u,'#cdb0a1',11)}
+ if(t>37.52)crawl(270,443,.52+1.55*ease(t,37.52,.48),t,.25)
+ }}
+ let shade=c.createRadialGradient(270,420,115,270,428,557);shade.addColorStop(0,'#03051200');shade.addColorStop(1,'#01020bf9');box(0,0,540,960,shade)
+ c.drawImage(grain,-23,0,600,960)
+ let cue=captions.find(([a,b])=>t>=a&&t<b)
+ if(cue)textLine(cue[2],t>34.8&&t<37.6?302:734,/LEGS|CLOSER|TEKE|ONE|UNDER|ANKLE|RUNNING/.test(cue[2])?'#ff452b':'white')
+ if(t>=39.45&&t<39.76){glow(270,480,680,'#f3181460')}
+ if(t>=39.76)box(0,0,540,960,'black')
+}

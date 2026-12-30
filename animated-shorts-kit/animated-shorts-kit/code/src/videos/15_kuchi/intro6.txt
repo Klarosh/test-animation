@@ -1,0 +1,58 @@
+function spin(t){let u=Math.min(1,Math.max(0,(t-.55)/3.35));return -Math.PI*4.75*(1-u)**2.4*(1+2.4*u)}
+const arena=new T.Scene(),carousel=group(arena),camera6=new T.PerspectiveCamera(39,9/16,.1,90)
+arena.fog=new T.FogExp2(0x150919,.059)
+const spot6=new T.PointLight(0xffc498,47,9),rim6=new T.PointLight(0xff1920,100,12)
+spot6.position.set(-1,4,10);rim6.position.set(2,2,4)
+arena.add(spot6,rim6,new T.HemisphereLight(0xb0cbff,0x630931,1.15))
+const titles=['KUCHISAKE-ONNA','ONI','HANAKO-SAN','KAPPA','AKA MANTO','YUKI-ONNA','TENGU','KITSUNE']
+const pods=titles.map((_,j)=>{
+ let a=j*pi/4,p=group(carousel,6*S(a),0,6*C(a));p.rotation.y=a
+ let tint=['#b61a19','#cf3010','#95263b','#468864','#c61524','#bedced','#6a1724','#f0ede0'][j]
+ function cyl(y,r,h,col){let obj=mesh(p,new T.CylinderGeometry(r,r,h,48),col);obj.position.y=y}
+ cyl(-.39,1.82,.73,'#1d1425');cyl(-.05,1.78,.08,'#ff9413')
+ for(let r of [1.36,1.68]){let ring=mesh(p,new T.TorusGeometry(r,.021,6,70),'#ff5934',-1);ring.rotation.x=pi/2}
+ for(let s of [-1,1]){
+ ball(p,s*1.6,1.9,-.95,.065,2,.065,'#d11812')
+ ball(p,s*1.6,3.2,-.95,.19,.35,.19,'#ff7140',-1)}
+ ball(p,0,3.86,-.95,2,.11,.13,'#871514')
+ if(j===0)return p
+ let robe=mesh(p,new T.CylinderGeometry(.41,.69,1.56,32),tint);robe.position.y=.89
+ let skull=group(p,0,2.15)
+ ball(skull,0,.08,-.18,.91,.98,.75,j==5?'#d9ffff':j==4?tint:'#171121')
+ ball(skull,0,0,0,.8,.83,.77,[0,'#cd2417','#eee0d5','#679649','#eee8ce','#ccf1fd','#d61913','#ffffef'][j])
+ for(let s of [-1,1]){
+ ball(p,s*.51,1,0,.18,.61,.2,tint).rotation.z=s*.19
+ ball(skull,s*.3,.06,.7,.19,.15,.085,'#090412')
+ ball(skull,s*.3,.065,.78,.059,.072,.022,j==5?'#63ecff':'#ff471a',-1)
+ ball(skull,s*.31,.26,.71,.22,.041,.05,'#140814').rotation.z=s*.4
+ if([1,7].includes(j)){let horn=mesh(skull,new T.ConeGeometry(j==1?.14:.3,.79,18),'#ffedbc');horn.position.set(s*.52,.82,.17);horn.rotation.z=-s*.34}
+ if([2,4,5].includes(j))ball(skull,.81*s,-.28,0,.16,1.03,.32,j==4?tint:j==5?'#cee2ee':'#181122')
+ }
+ ball(skull,0,-.32,.69,.29,.082,.08,'#180510')
+ if(j===3){ball(skull,0,-.2,.77,.4,.15,.27,'#ffaf1b');ball(skull,0,.86,0,.6,.1,.51,'#dbbf67')}
+ if(j===6)ball(skull,0,-.1,1,.13,.13,.6,'#e12511')
+ return p})
+function intro(t){
+ time=t
+ let a=spin(t),i=(Math.round(-a*4/pi)+80)%8,zoom=ease(t,3.86,1.19)
+ carousel.rotation.y=a
+ let head=models[1],body6=bodies[1]
+ pods[0].add(head.root,body6.root);head.root.visible=body6.root.visible=true
+ head.bust.visible=false;head.root.scale.setScalar(.003);head.root.position.y=2.3;body6.root.scale.setScalar(.009)
+ head.pose(0,false,0,1,false)
+ camera6.position.set(0,3.74-1.37*zoom,14.6-4.97*zoom);camera6.lookAt(0,1.63+.53*zoom,6)
+ box(0,0,540,960,'#060711');glow(270,402,420,'#c01721ef')
+ web.render(arena,camera6);c.drawImage(web.domElement,0,0,540,960)
+ stage.add(head.root,body6.root);body6.root.visible=false;body6.root.scale.setScalar(1);head.bust.visible=true;head.root.scale.setScalar(1);head.root.position.y=0
+ box(0,0,540,960,grad(0,0,0,960,'#030311cc','#05031100','#05041100','#03020aff'))
+ label('M I D N I G H T',270,105,19,'#fda55e')
+ label('SPIRIT DRAW',270,154,44,'#fff4df')
+ if(t<4.22)path('M245 188 L295 188 L270 228Z','#ff381c',3,'#ffc879')
+ label(t<3.9?'J A P A N   /   0 '+(i+1):'口 裂 け 女',270,744,25,'#ffc488')
+ label(titles[i],270,804,43,t>=3.9?'#ff442b':'#fff4ec')
+ if(t>=3.9)label('THE SLIT-MOUTHED WOMAN',270,849,21,'white')
+ for(let j=0;j<56;j++)glow((j*167+S(t+j)*17)%540,960-(j*53+68*t)%960,5,'#ff892abd')
+ if(t>=3.9)box(0,0,540,960,'rgba(255,90,60,'+.62*Math.exp(-24*(t-3.9))+')')
+ if(t>6)box(0,0,540,960,'rgba(0,0,0,'+ease(t,6,.29)+')')
+}
+

@@ -1,0 +1,18 @@
+const drawWheel=(()=>{
+const web=new T.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true})
+web.setSize(window.list?360:900,window.list?640:1600,false)
+let time=0
+//helpers
+//carousel
+woman(0,0,1,0)
+const spirit=root.clone()
+pods[0].add(spirit);spirit.scale.setScalar(.0067)
+function intro(t){
+time=t
+let a=spin(t),i=(Math.round(-a*4/pi)+80)%8,zoom=ease(t,3.73,1.73)
+carousel.rotation.y=a
+spirit.position.y=.09+.075*S(t*4)
+spirit.rotation.z=-.09*zoom
+camera6.position.set(0,3.74-1.2*zoom,14.6-2.66*zoom);camera6.lookAt(0,1.63+.44*zoom,6)
+//endintro
+return u=>intro(.52+2.05*u)})()

@@ -1,0 +1,61 @@
+const grove=new T.Scene(),gc3=new T.PerspectiveCamera(42,9/16,.1,120),sun3=new T.DirectionalLight(0xffd59b,2.6)
+grove.fog=new T.FogExp2(0x9ab5b2,.058);sun3.position.set(4,6,-2);grove.add(sun3,new T.HemisphereLight(0xc5d8ff,0x594840,1.55))
+const pine=new T.ConeGeometry(1,1,32,15,true),bark=new T.CylinderGeometry(.06,.12,1,7),forest=[]
+for(let j=0;j<pine.attributes.position.count;j++){let p=pine.attributes.position,theta=Math.atan2(p.getZ(j),p.getX(j)),row=Math.floor(j/33),size=.84+.16*S(theta*13+row*2)+.19*C(row*2.14)+.09*C(theta*7);p.setXYZ(j,p.getX(j)*size,p.getY(j)+.035*S(17*theta+row),p.getZ(j)*size)}pine.computeVertexNormals();for(let k=0;k<4;k++){
+let mesh=new T.InstancedMesh(k?pine:bark,new T.MeshLambertMaterial({color:[0x37232a,0x122f32,0x21463b,0x375443][k]}),84)
+forest.push(mesh);grove.add(mesh)}
+function woods(t,day){
+let tmp=new T.Object3D(),v=day?t*.74:t<22?-t*9:-198-8*ease(t,22,1.62)
+for(let i=0;i<84;i++){
+let z=9+Math.floor(i/21)*5+1.7*C(i*37),x=((i%21*1.9+67+v+5*S(i*55))%40+40)%40-20,h=1.1+2.25*(1+S(i*28.47))*.5
+for(let k=0;k<4;k++){
+let w=(.275-.035*k)*h
+tmp.position.set(x,k?h*(.21+.19*k):h*.3,-z);tmp.scale.set(k?w:1,h*(k?.59:.65),k?w:1);tmp.rotation.y=i*32;tmp.updateMatrix();forest[k].setMatrixAt(i,tmp.matrix)}}
+for(let m of forest){m.instanceMatrix.needsUpdate=true;m.frustumCulled=false}
+gc3.position.y=day?.69:1.26;gc3.rotation.x=day?-.032:-.027
+grove.fog.color.set(day?0xffd486:0x98acb7);renderer.render(grove,gc3)
+c.drawImage(renderer.domElement,0,0,540,960)}
+const bus=new T.Scene(),car=new T.Group(),driver=new T.OrthographicCamera(-260,260,260,-260,1,2000),sunV=new T.DirectionalLight(0xffdfaf,2.1)
+driver.position.z=850;sunV.position.set(-4,7,4);bus.add(car,sunV,new T.HemisphereLight(0xc9e1ff,0x5b5564,1.53))
+function part(geo,col,x,y,z,w,h,d){
+let p=new T.Mesh(geo,new T.MeshPhongMaterial({color:col,shininess:45}));p.scale.set(w,h,d);p.position.set(x,y,z);car.add(p);return p}
+const panel=(col,x,y,z,w,h,d)=>part(cube,col,x,y,z,w,h,d)
+panel(0xe6e8dd,0,76,0,210,43,77);panel(0xe6e8dd,23,150,0,184,38,76)
+panel(0x162336,22,149,0,186,31,78);panel(0xd4dbde,23,187,0,186,5,78)
+panel(0x233244,0,39,0,213,9,79)
+const tires=[]
+for(let i of [-1,1]){
+for(let x of [-158,-62,40,125,202])panel(0xcad6dd,x,149,i*79,4,34,2)
+for(let x of [-102,-12,83,164]){panel(0x374d61,x,153,i*79,26,21,1);panel(0x87969f,x,100,i*78,9,2,1)}
+panel(0x2a3d4a,0,76,i*78,209,5,1);panel(0xe21416,206,89,i*77,6,23,4)
+panel(0xffedb8,-211,91,i*52,3,12,21)
+panel(0x171922,-211,61,0,4,10,46)
+for(let x of [-138,139]){
+let wheel=part(new T.CylinderGeometry(1,1,1,36),0x10111b,x,35,i*76,36,24,36);wheel.rotation.x=pi/2
+part(ball,0xafb9be,x,35,i*89,22,4,22).rotation.x=pi/2
+let p=new T.Group();car.add(p);p.position.set(x,35,i*94);tires.push(p)
+for(let j=0;j<6;j++){let a=j*pi/3,o=part(ball,0x222b37,14*C(a),14*S(a),0,4,4,2);p.add(o)}}}
+function movingVan(x,y,k,t){
+at(x,y,k);oval(0,0,218,21,'#07132399')
+car.rotation.y=.39+.18*C(t*2);car.rotation.x=.16+.035*S(t*4);car.position.y=-101+1.6*S(t*25)
+tires.forEach(p=>p.rotation.z=t*15);renderer.render(bus,driver);c.drawImage(renderer.domElement,-260,-361,520,520)
+glow(-215,-74,62,'#fff9bc99');glow(174,-96,32,'#f82d2888');end()}
+function talons(t,impact){
+start3(t)
+for(let i of [-1,1]){
+let curl=ease(t,13.1,.78)*(1-ease(t,14,.37)),w=impact?1:curl
+let x=i*(99-28*w+25*ease(t,28.3,.19)-30*ease(t,28.63,.29)),y=-109+47*w+6*S(t*3+i)
+limb(0xdbcede,i*137,-212,-20,x,y,0,13);obj(0xe0d4dc,x,y,4,23,32,13,i*.26)
+for(let j=-2;j<=2;j++){
+let l=1-Math.abs(j)*.14,X=x+10*j,Y=y+20,A=X+j*6-i*9,B=Y+49*l,E=A+6*j-i*14,F=B+40*l
+limb(0xe6d7df,X,Y,4,A,B,19,5);limb(0xb3a2b6,A,B,19,E,F,29,4)
+limb(0x482632,E,F,29,E-5*i,F+12,36,2.6)}}
+show3(270,458,impact?1.8:1.31,410,205)}
+function shatter(t){
+let q=ease(t,28.56,.13)
+if(!q)return
+at(341,537,q)
+for(let j=0;j<12;j++){at(0,0,1,j*2.4)
+let w=65+j*15
+path('M0 0 L29 5 L53 -4 L'+w*.73+' 11 L'+w+' -7 M53 -4 l19 -21 24 3',null,1.1,'#e8f8ff96');end()}end()}
+

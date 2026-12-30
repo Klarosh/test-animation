@@ -1,0 +1,11 @@
+[
+  {"id":"baon","source":[0,1.91],"start":0.18,"end":2.14,"captions":["Ma, pahingi ng baon."]},
+  {"id":"rule","voice":"Blessica","start":3.02,"end":4.98,"rate":-3,"pitch":-8,"text":"Singkwenta kada salita, anak.","captions":["Singkwenta kada salita, anak."]},
+  {"id":"what","source":[2.2,4.6],"start":5.08,"end":7.51,"captions":["Ha?","Singkwenta kada salita?"]},
+  {"id":"vendor","voice":"Angelo","start":9.77,"end":11.42,"rate":-4,"pitch":-25,"text":"Ilan, boss?","captions":["Ilan, boss?"]},
+  {"id":"vendor2","voice":"Angelo","start":12.69,"end":14.65,"rate":-4,"pitch":-25,"text":"Ah, lima? Sige.","captions":["Ah, lima? Sige."]},
+  {"id":"teacher","voice":"Blessica","start":16.33,"end":17.51,"rate":-6,"pitch":-22,"text":"Jepoy?","captions":["Jepoy?"]},
+  {"id":"grabe","source":[4.74,6.08],"start":18.01,"end":19.41,"captions":["Ay, grabe naman."]},
+  {"id":"prayer","voice":"Blessica","start":20.24,"end":22.65,"rate":-8,"pitch":-22,"text":"Sige. Ikaw mag-lead ng prayer.","captions":["Sige.","Ikaw mag-lead ng prayer."]},
+  {"id":"louder","voice":"Blessica","start":27.19,"end":28.38,"rate":-8,"pitch":-22,"text":"Lakasan mo.","captions":["Lakasan mo."]}
+]

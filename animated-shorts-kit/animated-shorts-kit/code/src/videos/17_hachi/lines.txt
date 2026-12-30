@@ -1,0 +1,13 @@
+0|3|Grandpa? I'm on the second floor.|Brian
+3|6|That afternoon, he'd been visiting his grandparents.|Andrew
+6|8|How tall is she?|Brian
+8|10|Hah chee shah koo sah mah. She saw you?|Jenny
+10|12|Stay in here until morning.|Guy
+12|14|It's Grandpa. Come out.|Guy
+14|16|Then she laughed.|Andrew
+16|19|At dawn, his family drove him out.|Andrew
+19|22|Keep your eyes shut.|Christopher
+22|25|At the village line, the tapping stopped.|Andrew
+25|27|One of the statues broke.|Jenny
+27|30|Grandma... I hear her.|Brian
+30|31|Poh.|Guy

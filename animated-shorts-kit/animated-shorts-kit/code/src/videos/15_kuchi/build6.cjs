@@ -1,0 +1,5 @@
+const fs=require('fs'),read=f=>fs.readFileSync(f,'utf8'),write=(f,s)=>fs.writeFileSync(f,s)
+let v=read('story5.ts')
+write('story6.ts',[v.split('import * as T')[0],...['heads','street','apartment','intro'].map(n=>read(n+'6.txt')),v.slice(v.indexOf('import cues')).replace('length:1830','length:2019').replace('frame(f/30,false)','f<189?intro(f/30):frame((f-189)/30,false)')].join('\n'))
+write('render6.cjs',read('render5.cjs').replace('frames:1830','frames:2019').replace('story5.ts','story6.ts').replace('story5.pcm','audio6.pcm').replace('Kuchi-story-v5','Midnight-Spirit-Draw-V6').replace(/const samples=.*/, 'const samples=[0,.6,1.1,2,3.2,3.95,4.4,5.4,6,7,10.7,12,15,16.5,18,21,23.7,25,27.5,29,31,32.6,33,34,36,38,40,43,45,47,50,52,53,54,55,57.3,59,61,63,65,66,66.7].map(t=>Math.floor(t*30));'))
+write('audio6.pcm',Buffer.concat(['draw.pcm','final5.pcm'].map(f=>fs.readFileSync(f))))

@@ -1,0 +1,193 @@
+import * as T from 'three'
+const ease=(t,a,l)=>{let u=Math.min(1,Math.max(0,(t-a)/l));return u*u*(3-2*u)}
+const renderer=new T.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true}),scene=new T.Scene(),cam3=new T.OrthographicCamera(-160,160,310,-10,1,2000),ball=new T.SphereGeometry(1,28,18),cube=new T.BoxGeometry(2,2,2),mats=new Map(),pool=[]
+renderer.setSize(window.list?360:650,window.list?360:650,false);cam3.position.z=900
+const key=new T.DirectionalLight(0xffe0c3,2.4),rim=new T.DirectionalLight(0xff3834,4.5),fill=new T.HemisphereLight(0xb7d7ff,0x875978,1.38)
+key.position.set(-4,6,5);rim.position.set(4,2,-3);scene.add(key,rim,fill)
+let idx=0,root=new T.Group(),parent=root
+scene.add(root)
+function start3(t){
+root.clear();idx=0;parent=root
+let night=t<3||t>=10&&t<16||t>=25
+key.color.set(night?0xa8cfff:0xffdfbe);rim.color.set(night?0xff2926:0xffb659);fill.intensity=night?.99:1.38}
+function obj(col,x,y,z,w,h,d,rot=0,geo=ball){
+if(!mats.has(col))mats.set(col,new T.MeshPhongMaterial({color:col,shininess:24,specular:0x17151d}))
+let o=pool[idx]??(pool[idx]=new T.Mesh(geo,mats.get(col)));idx++
+o.geometry=geo;o.material=mats.get(col);o.position.set(x,y,z);o.scale.set(w,h,d);o.rotation.set(0,0,rot);parent.add(o);return o}
+function limb(col,x,y,z,X,Y,Z,r){
+let o=obj(col,(x+X)/2,(y+Y)/2,(z+Z)/2,r,Math.hypot(X-x,Y-y,Z-z)/2+r*.57,r)
+o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),new T.Vector3(X-x,Y-y,Z-z).normalize());return o}
+function show3(x,y,z,size=320,top=310){
+cam3.left=-size/2;cam3.right=size/2;cam3.top=top;cam3.bottom=top-size;cam3.updateProjectionMatrix()
+renderer.render(scene,cam3);c.drawImage(renderer.domElement,x-size*z/2,y-top*z,size*z,size*z)}
+function human(role,x,y,z,f,a,t){
+start3(t)
+let g=role==='grandpa',m=role==='grandma',r=role==='teen',tea=a==='tea',sit=tea&&r,skin=m||g?0xe3ad89:0xf4b68d,hair=m||g?0x736c72:0x19131c,b=g?0x68713e:m?0x915690:r||role==='adult'?0x23263c:0x1c2946
+let sh=2*S(t*5)+4*f,eye=0x150e17,reach=ease(t,12.42,1.55),cup=tea?(sit?171-33*ease(t,4.98,.45):146)+f*3*S(t*63):130
+oval(x,y,74*z,10*z,'#05031366')
+for(let i of [-1,1]){
+let u=i*24+(sit?12*S(t*5+i):0)
+limb(0x1e2336,i*19,92,0,i*24,53,sit?46:3,20)
+limb(0x22283d,i*24,56,sit?46:3,u,15,18,16)
+obj(r?0xdddbe5:0x332637,u,12,23,19,12,29);obj(0x151220,u,5,23,20,5,30)}
+obj(b,0,122+sh*.4,0,49,62,34);obj(b,0,87,0,46,13,32)
+obj(skin,0,173,0,22,28,21)
+for(let i of [-1,1]){
+obj(r||role==="adult"?0x35384d:b,i*23,164+sh,18,34,17,24,i*.37)
+if(false)limb(0xe3e1d6,i*13,159,34,i*16,127,35,2)
+let u=i*57,v=79,h=21
+if(tea||a==='charm'||a==='closed'){u=i*23;v=cup;h=79}
+if(a==='point'&&i===(g?-1:1)){u=i*(g?127:96);v=g?162:273;h=30}
+if(a==='reach'&&i===1){u=78+71*reach;v=188;h=42}
+if(a==='phone'&&i===-1){u=-68;v=206;h=46;obj(0x14141f,-68,221,39,12,34,6,.12,cube);obj(0x698ba3,-68,224,46,9,26,1,.12,cube)}
+let ex=i*58+.43*(u-i*57),ey=(v+148)/2-(h>60?39:10)
+limb(b,i*37,149+sh,0,ex,ey,22,18);limb(b,ex,ey,22,u,v,h,15)
+obj(skin,u,v,h,13,14,12)
+for(let j=-1;j<=1;j++)obj(skin,u+j*6,v+(a==='point'&&v>240?14:1),h+8,3.7,9,5)}
+let head=new T.Group();root.add(head);parent=head;head.position.set(0,223+sh,0)
+head.rotation.set(.055*C(4*t)-.1*f,(a==='phone'?.55*ease(t,26.6,1):sit?.29:a==='reach'?.5:g?-.24:.08*S(t*3)),.04*S(t*3)+(m?-.1:0))
+if(r||role==='adult'){
+let {h,eyes,locks}=classic
+head.add(h);h.scale.setScalar(.303);h.position.y=-6
+for(let {i,lid,pupil,brow} of eyes){
+lid.scale.y=a==='closed'?.045:1-.94*Math.pow(Math.max(0,C(t*2.9)),90)*(1-f)
+pupil.position.set(sit?21*ease(t,4,.65):a==='reach'?14:role==='adult'?19*ease(t,26.5,1):5*S(t*4),8*f,0)
+pupil.scale.set(1-.26*f,1-.26*f,1);brow.rotation.z=-i*.37*f;brow.position.y=70+14*f}
+locks.forEach((o,j)=>o.rotation.z=.025*S(t*5+j*.6))
+let gap=2+8*f+3*Math.abs(S(12*t))
+obj(0x220e1b,0,-36,50,12,gap,5);if(gap>6)obj(0x914052,0,-39,54,6,2,2)
+if(f>.76)obj(0x90c8e7,46,-14-12*(t%1),36,3,7,3)
+}else{
+obj(skin,0,0,0,65,65,55)
+if(m)obj(hair,-41,54,-23,26,25,26)
+obj(hair,0,23,-14,69,51,57)
+for(let j=-5;j<=5;j++){
+let u=j*11
+obj(hair,u,45-.005*u*u+(g?14:0),32-.007*u*u,15,(g?10:m?19:24)+4*S(j*3),17,.42+.23*S(j*4))}
+for(let i of [-1,1]){
+obj(skin,i*62,-4,0,10,16,10)
+let u=i*26,blink=a==='closed'?0:1-Math.pow(Math.max(0,C(t*2.9)),90)*(1-f),eh=1+(14+6*f)*blink
+obj(eye,u,1,48,18,eh+2,9)
+if(blink>.1){
+obj(0xfff5e9,u,0,50,17,eh,10)
+let q=u+(sit?6*ease(t,4.1,.6):0)
+obj(0x543024,q,2,59,10-4*f,(12-5*f)*blink,4)
+obj(eye,q,2,62,7-4*f,(9-5*f)*blink,2)
+obj(0xffffff,q-2,5,64,1.9,2,1)}
+obj(hair,u,22+9*f,46,16,3.5,4,i*(g?.38:-.32*f))
+if(g){for(let j of [-1,1]){obj(eye,u+j*21,0,64,1.4,18,1,0,cube);obj(eye,u,18*j,64,22,1.4,1,0,cube)}obj(eye,0,3,64,5,1.5,1)}}
+obj(skin,0,-13,55,7,5,6)
+let open=2+8*f+3*Math.abs(S(12*t))
+obj(0x340f20,0,-32,47,12,open,4);if(open>6)obj(0xa54451,0,-35,50,7,2,2)
+if(f>.76)obj(0x90c8e7,46,-14-12*(t%1),36,3,7,3)
+}
+parent=root
+if(tea){obj(0x70a29d,0,cup,79,23,21,22);obj(0xdfddd2,0,cup+13,80,23,5,22);obj(0x683420,0,cup+15,82,20,4,19)}
+if(a==='charm'||a==='closed'){obj(0xffedb7,0,129,85,15,30,2,0,cube);obj(0xac1620,0,139,88,9,9,1)}
+show3(x+f*S(t*51),y,z)
+}function brim(y){
+obj(0xf4f3ff,0,y+24,0,59,39,55)
+obj(0x392838,0,y+12,0,60,11,57)
+obj(0xffffff,0,y,0,132,10,106,-.046).rotation.x=.16}
+function hat(x,y,z){start3(4);brim(0);show3(x,y,z,300,150)}
+const gown=new T.LatheGeometry([[0,16],[81,20],[65,83],[42,211],[33,257],[47,312],[43,340],[0,360]].map(([x,y])=>new T.Vector2(x,y)),80)
+let pos=gown.attributes.position
+for(let j=0;j<pos.count;j++){let w=1+.073*C(16*Math.atan2(pos.getX(j),pos.getZ(j)));pos.setX(j,w*pos.getX(j));pos.setZ(j,w*pos.getZ(j))}
+gown.computeVertexNormals()
+function woman(x,y,z,t){
+start3(t);oval(x,y,90*z,12*z,'#05081877')
+obj(0xfaf9ff,0,0,0,1,1,1,0,gown)
+obj(0x080613,0,390,0,53,68,46)
+for(let i of [-1,1]){
+obj(0xeeeaff,i*19,12,3,12,13,22)
+limb(0xfefaff,i*39,326,0,i*61,234,0,13)
+limb(0xdad8ec,i*61,247,0,i*76,154,20,9)
+obj(0xece6f2,i*76,148,21,10,19,7)
+for(let j=-2;j<=2;j++)limb(0xf1ebff,i*76+j*4,143,21,i*79+j*6,95+Math.abs(j)*8+4*S(t*4+j),25,2.3)
+for(let j=0;j<12;j++){
+let u=i*(24+2.5*j)
+limb(j%2?0x110d1b:0x080714,u,427,24,u+i*12+6*S(t*2+j*.3),203+48*S(j*5),43,6)}}
+brim(436);show3(x,y,z,530,515)}
+function finger3(t){
+start3(t)
+limb(0xeee4ef,20,0,0,147,-16,0,26)
+limb(0xeee4ef,118,-13,0,355,-54,0,33)
+obj(0xefe0de,30,6,21,22,13,5,-.1)
+for(let j=0;j<3;j++)obj(0xaf99ae,100+j*5,-7,24,1,9,1,.1)
+show3(0,0,1,360,180)}
+function cover3(t){
+start3(t)
+limb(0x1c2946,245,-105,0,57,-12,0,41)
+obj(0xf4b68d,15,0,4,61,43,27)
+for(let j=0;j<4;j++)limb(0xf4b68d,-16,29-j*19,9,-115+Math.abs(j-1)*10,31-j*19,12,11)
+limb(0xf4b68d,34,18,20,-33,44,21,14)
+show3(0,0,1,400,200)}
+
+const classic=(()=>{const stage=new T.Group();
+const sphere=new T.SphereGeometry(1,36,24)
+function group(parent,x=0,y=0,z=0){
+ let m=new T.Group();m.position.set(x,y,z);parent.add(m);return m}
+const mats=new Map()
+function mesh(p,geo,col,shine=15){
+ let tag=col+'-'+shine
+ if(!mats.has(tag))mats.set(tag,shine<0?new T.MeshBasicMaterial({color:col}):new T.MeshPhongMaterial({color:col,shininess:shine,specular:shine>35?0x565656:0x191921,side:T.DoubleSide}))
+ let o=new T.Mesh(geo,mats.get(tag));p.add(o);return o
+}
+function ball(p,x,y,z,w,h,d,col,shine=15){
+ let o=mesh(p,sphere,col,shine);o.position.set(x,y,z);o.scale.set(w,h,d);return o}
+function strand(p,points,w,col,shine=15){
+ let line=new T.CatmullRomCurve3(points.map(a=>new T.Vector3(...a)))
+ return mesh(p,new T.TubeGeometry(line,20,w,8,false),col,shine)}
+function cloth(p,n,m,fn,col,shine=15){
+ let geo=new T.PlaneGeometry(1,1,n,m),o=mesh(p,geo,col,shine)
+ function update(){for(let j=0;j<=m;j++)for(let i=0;i<=n;i++)geo.attributes.position.setXYZ(j*(n+1)+i,...fn(i/n*2-1,j/m))
+ geo.attributes.position.needsUpdate=true;geo.computeVertexNormals()}
+ update();return update
+}
+function rig(g){
+ const root=group(stage),h=group(root),eyes=[],locks=[],skin=g?'#dec3b8':'#f4ba97',hair=g?'#100e1b':'#241d2c'
+ const coat=g?'#920f21':'#23263c'
+ const bust=ball(root,0,-385,-63,271,183,156,coat)
+ for(let i of [-1,1]){
+ let collar=ball(root,i*94,-239,66,126,52,89,g?'#6a081e':'#35384d')
+ collar.rotation.z=i*.36
+ ball(h,i*203,-12,0,32,52,24,skin)
+ }
+ ball(h,0,12,0,209,225,190,skin)
+ ball(h,0,67,-68,230,243,191,hair,27)
+ ball(h,0,-48,183,21,14,19,skin,36)
+ for(let i of [-1,1]){
+ let p=group(h,i*83,6,166);p.rotation.y=i*.33
+ let lid=group(p),eye=group(lid)
+ ball(eye,0,0,0,65,62,34,'#231421')
+ ball(eye,0,-2,5,62,58,36,'#eae5df',38)
+ let pupil=group(eye)
+ ball(pupil,0,0,37,31,34,8,g?'#690d13':'#294763',60)
+ ball(pupil,0,1,44,22,24,5,'#060511',86)
+ ball(pupil,-10,14,49,7,7,2,'#fff8df',-1)
+ ball(pupil,12,-11,49,3,3,2,g?'#ff3621':'#9eeaff',-1)
+ strand(eye,[[-62,1,7],[-37,47,18],[0,59,20],[37,46,18],[62,1,7]],4,hair)
+ let brow=group(p,0,77,-6)
+ strand(brow,[[-52,-3,-6],[0,10,5],[51,-3,-7]],6,hair)
+ eyes.push({i,pupil,lid,brow})
+ }
+ for(let j=-5;j<=5;j++){
+ let x=j*37, z=189-0.0026*x*x
+ let lock=group(h,x,204-Math.abs(x)*.17,z-36)
+ let span=(g?133:143)+18*S(8*j)
+ cloth(lock,16,26,(u,v)=>{
+ let w=48*(.55+.72*S(pi*v))*(1-v**4)+1
+ return [u*w+v*(g?j*2:43)-14*S(v*pi),93-v*(span+66),-119+172*Math.pow(v,.6)+36*S(pi*v)+23*(1-u*u)-j*u*4]
+ },hair,30)
+ locks.push(lock)}
+ for(let i of [-1,1]){
+ if(g){for(let j=0;j<5;j++){
+ let lock=group(h,i*(176+j*10),154,-80+j*43)
+ strand(lock,[[0,14,0],[i*18,-134,11],[i*20,-310,5],[i*(27+6*j),-510,30]],30-j*2,hair,28)
+ locks.push(lock)}
+ }else for(let j=0;j<4;j++){
+ let tuft=ball(h,i*(155+17*j),150-31*j,34,49,99-j*9,76,hair,21)
+ tuft.rotation.z=i*(.47-.08*j)
+ }}
+
+return {h,eyes,locks}} return rig(false)})()

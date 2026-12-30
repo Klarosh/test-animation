@@ -1,0 +1,13 @@
+[
+  {"id":"hook","voice":"Angelo","start":0.10,"end":2.99,"rate":24,"pitch":9,"text":"Ha?! Kakagising ko lang, bakit fifteen HP na lang ako?!"},
+  {"id":"narrator","voice":"Angelo","start":3.08,"end":6.94,"rate":14,"pitch":-13,"text":"Paano kung may health bar ang bawat tao? At lahat ng ginagawa mo, may damage?"},
+  {"id":"heal","voice":"Angelo","start":7.58,"end":9.12,"rate":15,"pitch":13,"text":"Ayos! Healing pala 'to eh!"},
+  {"id":"mom","voice":"Blessica","start":9.40,"end":11.48,"rate":12,"pitch":-18,"text":"Jepoy! Hugasan mo lahat ng pinggan!"},
+  {"id":"teacher","voice":"Blessica","start":12.25,"end":14.88,"rate":5,"pitch":-32,"text":"Okay class, surprise quiz! One hundred items."},
+  {"id":"one","voice":"Angelo","start":15.42,"end":17.63,"rate":18,"pitch":10,"text":"Ma'am, one HP na lang po ako!"},
+  {"id":"crush","voice":"Blessica","start":18.25,"end":20.56,"rate":3,"pitch":18,"text":"Hi, Jepoy! May sasabihin sana ako…"},
+  {"id":"yes","voice":"Angelo","start":20.88,"end":22.12,"rate":13,"pitch":16,"text":"Yes! Eto na 'yon!"},
+  {"id":"friend","voice":"Blessica","start":22.56,"end":24.27,"rate":4,"pitch":20,"text":"Single ba yung tropa mo?"},
+  {"id":"system","voice":"Blessica","start":26.02,"end":27.48,"rate":15,"pitch":-26,"text":"Watch an ad to revive?"},
+  {"id":"end","voice":"Angelo","start":28.34,"end":29.95,"rate":19,"pitch":13,"text":"Putek, may ads na naman?!"}
+]

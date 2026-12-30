@@ -1,0 +1,21 @@
+hook|Paano kung sa Pilipinas, lahat ng gagawin mo, kailangan mo munang manood ng ads?!|4|8|.1
+run|Isang umaga, natatae na ako!|4|9|.12
+door|Pagbukas ko ng C R…|1|4|.2
+ad|Gusto mo bang pumayat sa loob ng pitong araw?|6|7|.08
+pre|Pre! Tatae lang ako!|3|17|.23
+rice|Pagkatapos nun, kakain na sana ako.|3|4|.1
+two|Kaso may dalawang unskippable ads!|2|8|.14
+foodad|Gutom ka na ba?|0|8|.06
+yes|Malamang!|-4|18|.28
+ride|Nung papasok na ako, sumigaw ako ng…|4|3|.12
+stop|Para!|-9|16|.15
+wait|Kaso kailangan ko munang manood ng thirty second ad.|2|4|.16
+far|Pagkatapos ng ad, nasa kabilang bayan na ako!|0|11|.36
+pay|Kaya no choice, bumili na ako ng Life Premium!|0|5|.17
+price|Isang daan at siyamnapu't siyam kada buwan, walang ads!|1|8|.18
+free|Sa wakas, malaya na ako!|-3|11|.45
+home|Pag-uwi ko, nakita ni Mama 'yung binili ko.|0|1|.2
+mama|Anak! Saan mo kinuha 'yung pera?!|-5|-6|.37
+sys|Your free trial has expired.|-4|0|.24
+dodge|Watch an ad to dodge Mama's tsinelas.|-4|0|.3
+no|Ayoko naaaa!|-15|18|.72

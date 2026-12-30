@@ -1,0 +1,22 @@
+hook|Pati pagtae, may ads?!|9|17|.07
+run|Trenta segundo raw!|7|12|.06
+door|Eh, nasa pintuan na rin siya!|9|16|.09
+ad|Gusto mo bang pumayat sa loob ng pitong araw?|8|11|.04
+pre|Pitong araw? Buksan mo 'to, dalawang kilo agad!|10|13|.14
+rice|O sige, almusal muna.|4|4|.1
+two|Aba, dalawa pa! Bawal i-skip?!|5|12|.12
+foodad|Gutom ka na ba?|2|10|.03
+yes|Hindi, te. Kausap ko lang 'yung itlog!|6|7|.11
+ride|Sa jeep, tapat na ng school ko.|5|7|.09
+stop|Manong, para po!|0|18|.1
+wait|Pati pagpara, may ad?!|6|14|.08
+far|Cubao lang ako! Ba't nasa Bulacan na 'ko?!|8|17|.16
+pay|Suko na 'ko. Life Premium na!|8|8|.05
+price|Sandaan, nobenta'y nuwebe. Sulit!|7|11|.09
+free|Wala nang ads!|2|14|.11
+home|Kaso, kay Mama pala 'yung account.|4|2|.13
+mama|Aba! Pera ko, premium ka?!|3|-4|.19
+sys|Payment cancelled.|-3|0|.17
+dodge|Manood ng ad para makaiwas sa tsinelas.|5|5|.12
+no|Ma, pa-skip naman!|0|19|.16
+question|Ikaw, alin ang mas mabilis? Skip ad, o tsinelas ni Mama?|6|10|.65

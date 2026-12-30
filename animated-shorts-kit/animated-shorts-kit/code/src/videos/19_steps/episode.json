@@ -1,0 +1,71 @@
+{
+  "name": "Paano-Kung-May-Bayad-ang-Bawat-Hakbang",
+  "seconds": 27,
+  "proof": [
+    0,
+    16,
+    44,
+    105,
+    163,
+    193,
+    241,
+    273,
+    354,
+    401,
+    483,
+    561,
+    605,
+    663,
+    737,
+    800
+  ],
+  "voices": {
+    "kid": "fil-PH-AngeloNeural",
+    "mom": "en-US-EmmaMultilingualNeural",
+    "vendor": "en-US-AndrewMultilingualNeural"
+  },
+  "lines": [
+    [
+      "fee",
+      "kid",
+      0.64,
+      2.95,
+      "Isang hakbang, limang piso?!"
+    ],
+    [
+      "order",
+      "mom",
+      3.22,
+      5.54,
+      "Anak, bili ka ng sukang tiglilima."
+    ],
+    [
+      "there",
+      "kid",
+      9.86,
+      11.46,
+      "Nandiyan ka pala!"
+    ],
+    [
+      "price",
+      "vendor",
+      20.23,
+      21.36,
+      "Suka? Limang piso."
+    ],
+    [
+      "zero",
+      "kid",
+      22.15,
+      24.02,
+      "Kuya… may pang-zero?"
+    ],
+    [
+      "free",
+      "vendor",
+      24.4,
+      25.64,
+      "Tingin, libre."
+    ]
+  ]
+}

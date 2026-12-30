@@ -1,0 +1,82 @@
+const beast=group(stage),skull=group(beast),arms=[],stares=[],strands=[]
+const viscera='#580617',pale='#c3bdbe',uniform='#19243a',ebony='#0b0912'
+let chest=ball(beast,0,-103,-102,130,101,147,uniform)
+ball(beast,0,-198,-112,113,14,113,viscera)
+ball(skull,0,19,-35,152,166,133,ebony)
+ball(skull,0,0,0,133,142,116,pale)
+ball(skull,0,-30,114,10,7,7,'#ab9291')
+let jaw=group(skull,0,-72,102)
+ball(jaw,0,0,0,69,38,16,viscera)
+ball(jaw,0,0,4,66,35,15,'#060209')
+ball(jaw,0,-19,16,33,10,5,'#571020')
+for(let j=-6;j<=6;j++){
+ let f=1-(j/7)**2
+ let fang=mesh(jaw,new T.ConeGeometry(5,12+10*f+4*S(j*6),10),'#f7d9ac')
+ fang.position.set(j*9,22*f,21);fang.rotation.z=Math.PI+j*.043
+ ball(jaw,j*8,-24*f,18,4,5,3,'#ceb5a0')}
+for(let i of [-1,1]){
+ let eye=group(skull,i*53,13,99);eye.rotation.y=i*.29
+ ball(eye,0,0,0,46,39,18,'#240c1c')
+ let iris=group(eye,0,0,17)
+ ball(iris,0,0,0,19,20,6,'#fff1ce',-1)
+ ball(iris,0,0,7,8,10,3,'#580414')
+ ball(iris,-3,4,10,3,3,1,'white',-1)
+ let brow=ball(eye,0,43,-7,42,5,6,ebony)
+ stares.push({i,iris,eye,brow})
+ for(let j=0;j<3;j++){
+ let x=i*(41+13*j)
+ strand(skull,[[x,-11,110-j*5],[x+i*3,-24,107-j*5],[x-i*3,-43-j*4,101-j*5],[x,-68-j*4,91-j*6]],2.5-j*.48,viscera)}
+ strand(skull,[[i*59,-60,100],[i*79,-47,91],[i*94,-36,78]],3,viscera)
+ for(let j=0;j<6;j++){
+ let p=group(skull,i*(96+j*6),103,-45+j*20)
+ strand(p,[[0,15,0],[i*22,-43,16],[i*20,-140,10],[i*(17+6*j),-245,22],[i*47,-286,68]],16-j,ebony,23)
+ strands.push(p)}
+ let upper=ball(beast,0,0,0,31,70,32,uniform),lower=ball(beast,0,0,0,23,70,23,pale)
+ let hand=group(beast,i*125,-183,119)
+ ball(hand,0,0,0,38,15,39,pale)
+ for(let j=-2;j<=2;j++){
+ let digit=group(hand,j*13,0,20)
+ digit.rotation.y=j*.14
+ ball(digit,0,-5,16,7,9,26-2*Math.abs(j),pale)
+ ball(digit,0,-10,38,5,5,11,'#690e1d')}
+ let elbow=ball(beast,0,0,0,30,28,31,'#540f1d')
+ arms.push({i,upper,lower,elbow,hand})}
+for(let j=-6;j<=6;j++){let lock=ball(skull,j*19,111-j*j*.75,89-j*j*1.5,22,65+18*S(j*14),22,ebony,24);lock.rotation.z=.14+.13*S(j*3)}
+const yAxis=new T.Vector3(0,1,0)
+function connectBone(m,a,b){
+ m.position.copy(a).lerp(b,.5);m.scale.y=a.distanceTo(b)/2+14;m.quaternion.setFromUnitVectors(yAxis,b.clone().sub(a).normalize())}
+function animateBeast(t){
+ let rush=t>37.4?ease(t,37.54,.36):0
+ let still=t>=21.5&&t<29.2||t>37.5
+ let phase=still?.6:t<4.2?t*7+t*t*.86:t<17.5?(t-11.25)*8.4+pi/2:(t-17.5)*8+(t-17.5)**2*.63
+ let power=still?.09:1,sway=power*18*S(phase),lift=power*15*C(2*phase)
+ chest.position.set(sway,-108+lift,-103)
+ skull.position.set(sway*1.33,4+lift+5*S(t*4),22+16*power*S(phase*2))
+ let turn=ease(t,6.63,.19)-ease(t,8.1,.36)+ease(t,24.34,.15)-ease(t,26.68,.5)
+ skull.rotation.set(.08+.095*power*C(2*phase),.14*S(t*3)-.19*turn,.46*turn+.085*power*S(phase)-rush*.29)
+ strands.forEach((p,j)=>p.rotation.z=.09*S(phase-.3*j)*power-.17*turn)
+ let shriek=Math.max(ease(t,3.32,.66)-ease(t,4.2,.3),ease(t,20.33,.44)-ease(t,21.6,.17),rush)
+ jaw.scale.set(1.05-.34*shriek,.25+.24*turn+shriek*(.74+.19*S(t*22)),1)
+ for(let {i,iris,eye,brow} of stares){
+ eye.scale.y=.77+.25*shriek+.12*turn
+ eye.rotation.z=i*(.09+.27*turn)
+ iris.position.x=-i*3-6*S(t*3);iris.scale.setScalar(1-.51*shriek)
+ iris.scale.z=1;brow.rotation.z=i*(.18+.21*shriek)}
+ for(let {i,upper,lower,hand,elbow} of arms){
+ let p=phase+(i<0?pi:0),up=Math.max(0,S(p))*power,reach=-C(p)*power
+ let shoulder=new T.Vector3(i*101+sway,-83+lift,-59)
+ elbow.position.set(i*(176+16*up)+sway*.5,-182+65*up,5+62*reach)
+ hand.position.set(i*(133+18*up),-193+74*up,139+85*reach)
+ hand.rotation.x=-up*.45;hand.rotation.y=-i*.18
+ connectBone(upper,shoulder,elbow.position);connectBone(lower,elbow.position,hand.position)}
+}
+beast.visible=false
+const huntCam=new T.PerspectiveCamera(47,720/880,1,2400)
+huntCam.position.set(0,154,1003);huntCam.lookAt(0,0,0)
+function crawl(x,y,k,t,tilt=0){
+ models.forEach(r=>r.root.visible=false);beast.visible=true;animateBeast(t)
+ key.position.set(-4,3,3);fire.position.set(257,-86,155)
+ web.render(stage,huntCam);beast.visible=false
+ at(x,y,k);oval(0,214,236,28,'#03020bb8');c.drawImage(web.domElement,-360,-440,720,880);end()
+}
+

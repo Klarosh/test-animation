@@ -1,0 +1,10 @@
+{
+  "startingBalance": 550,
+  "pricePerWord": 50,
+  "charges": [
+    {"cue": "baon", "frame": 64, "words": 4},
+    {"cue": "what", "frame": 239, "words": 4},
+    {"cue": "grabe", "frame": 581, "words": 3}
+  ],
+  "sourceRanges": [[0, 327], [366, 791], [803, 884]]
+}

@@ -1,0 +1,3 @@
+Set-Location "$PSScriptRoot/../../../out"
+ffmpeg -v error -n -i Midnight-Spirit-Draw-V6.mp4 -filter_complex "[0:v]split=3[v][s][p];[s]fps=2,scale=76:136,tile=15x9[check];[p]select='eq(n,18)+eq(n,49)+eq(n,156)+eq(n,373)+eq(n,574)+eq(n,1040)+eq(n,1278)+eq(n,1719)',scale=224:398,tile=4x2[pics]" -map "[v]" -map 0:a -c:a copy -c:v libx264 -preset veryfast -crf 20 -maxrate 9M -bufsize 16M -movflags +faststart Midnight-Spirit-Draw-V6-Reel.mp4 -map "[check]" -frames:v 1 -q:v 2 sixcheck.jpg -map "[pics]" -frames:v 1 -q:v 2 six.jpg
+Get-ChildItem Midnight-Spirit-Draw-V6*.mp4 | ForEach-Object {ffprobe -v error -show_entries format=size,duration:stream=nb_frames,width,height,avg_frame_rate $_.Name}

@@ -1,0 +1,114 @@
+import {PerspectiveCamera,Vector3} from 'three'
+import font from '@fontsource/archivo-black/files/archivo-black-latin-400-normal.woff2'
+const canvas=document.createElement('canvas'),c=canvas.getContext('2d')!
+canvas.width=1080;canvas.height=1920
+const pi=Math.PI,S=Math.sin,C=Math.cos,ink='#090610',red='#ff2738'
+function box(x,y,w,h,f){c.fillStyle=f;c.fillRect(x,y,w,h)}
+function oval(x,y,w,h,f,l=0,b=ink){c.beginPath();c.ellipse(x,y,w,h,0,0,pi*2);paint(f,l,b)}
+function paint(f,l,b){if(f){c.fillStyle=f;c.fill()}if(l){c.strokeStyle=b;c.lineWidth=l;c.stroke()}}
+function path(d,f,l=0,b=ink){let p=new Path2D(d);if(f){c.fillStyle=f;c.fill(p)}if(l){c.lineWidth=l;c.strokeStyle=b;c.stroke(p)}}
+function line(x,y,u,v,b,l){c.beginPath();c.moveTo(x,y);c.lineTo(u,v);paint(null,l,b)}
+function grad(x,y,u,v,...colors){let g=c.createLinearGradient(x,y,u,v);colors.forEach((col,i)=>g.addColorStop(i/(colors.length-1),col));return g}
+function glow(x,y,r,col){let g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(1,col.slice(0,7)+'00');box(x-r,y-r,r*2,r*2,g)}
+function at(x,y,z,a=0){c.save();c.translate(x,y);c.rotate(a);c.scale(z,z)}
+function end(){c.restore()}
+function label(s,x,y,size,col){c.font=size+'px Archivo, "Yu Gothic",sans-serif';c.textAlign='center';c.fillStyle=col;c.fillText(s,x,y)}
+function scissors(t){
+ at(278,440,1.03+t*.055,-.28+.04*S(t*3))
+ for(let i of [-1,1]){
+ at(0,0,1,i*(.045+.19*(1+C((t-2.86)*2*pi/.41))))
+ c.scale(i,1)
+ path('M-11 17 L-22 -177 Q-20 -292 1 -342 L14 -10 L44 114 L20 132Z',grad(-22,0,15,0,'#ff424b','#51111d','#e9abb2','#ffebdf'),2)
+ path('M1 -340 L12 -24 L6 -18Z','#fff1e9')
+ path('M-18 -210 Q-14 -279 0 -340 L-3 -262 L-12 -219 L-8 -251Z','#9e0619')
+ oval(37,157,34,62,null,20,ink);oval(37,157,34,62,null,13,'#a9152a');oval(37,157,38,66,null,2,'#ff6768')
+ end()}
+ oval(0,0,14,14,'#d1a0a6',4);line(-7,3,7,-3,ink,4);end()
+}
+function person(x,y,k,t,ghost,unmasked=false){
+ at(x,y,k);let walk=S(t*10)
+ oval(0,0,85,10,'#08040bc9')
+ for(let i of [-1,1]){
+ let u=i*(20+walk*5),v=-9-Math.max(0,i*walk)*18*(ghost?0:1)
+ line(i*18,-110,u,v,ink,ghost?13:23);oval(u,v,18,9,ink)
+ if(!ghost)line(u-12,v+6,u+13,v+6,'#92818d',4)
+ }
+ at(0,ghost?S(t*3)*2:-Math.abs(walk)*6,1)
+ if(ghost){
+ path('M-80 -238 Q-88 -345 0 -340 Q89 -340 87 -220 L104 -110 Q70 -131 59 -165 L50 -130 H-74 L-90 -110Z',ink,3,'#be2437')
+ for(let i of [-1,1]){
+ line(i*36,-184,i*56,-99,'#71081c',25);oval(i*56,-91,12,14,'#d39492',3)}
+ path('M-40 -194 L-62 -51 Q-14 -39 62 -51 L37 -192Z',grad(-64,0,65,0,'#fa1a27','#8a0719','#3c0514'),4)
+ path('M-27 -192 L0 -139 L28 -192','#280817')
+ for(let j=0;j<3;j++)oval(6,-129+j*25,4,4,ink)
+ at(0,-238,.396)
+ c.beginPath();c.ellipse(0,-56,241,310,0,0,pi*2);c.clip()
+ c.translate(-270,-410);portrait(9.76+.21*S(t*3),true,unmasked?1:0);end()
+ }else{
+ for(let i of [-1,1]){
+ let arm=i*57+walk*6;line(i*34,-174,arm,-100+i*walk*10,'#171221',32);oval(arm,-88+i*walk*10,13,14,'#e2a396',4)}
+ path('M-48 -170 Q0 -223 48 -170 L51 -91 H-51Z',grad(-50,0,50,0,'#a61d37','#2c2032','#121123'),5)
+ oval(0,-244,78,79,'#efb5a8',5)
+ path('M-77 -227 L-92 -274 L-75 -269 L-83 -311 L-59 -303 Q-33 -347 34 -321 L62 -330 L56 -309 Q99 -296 75 -222 L57 -229 L34 -200 L23 -211 L-4 -191 L-43 -215Z','#110d1a',4,'#c32940')
+ path('M-64 -195 Q0 -168 64 -195 Q78 -150 0 -124 Q-75 -146 -64 -195Z','#312337',5)
+ }
+ end();end()
+}
+const cam=new PerspectiveCamera(62,9/16,.1,100)
+const grain=document.createElement('canvas');grain.width=grain.height=600
+let gc=grain.getContext('2d'),pixels=gc.createImageData(600,600)
+for(let i=0;i<pixels.data.length;i+=4){pixels.data[i]=pixels.data[i+1]=pixels.data[i+2]=Math.random()*255;pixels.data[i+3]=14}
+gc.putImageData(pixels,0,0)
+function portrait(t,g,drop=0,sleep=false,voice=0,smile=1){
+ let q=t-(g?9.28:3.86),r=g?.86+q*.22:1.16+q*.14
+ at(270+12*S(t*4),411+8*S(t*6),r,g?.18*q:-.075)
+ let hair=grad(-215,0,218,0,'#627da2','#192235','#060711','#030308','#661314')
+ oval(0,278,302,166,grad(-300,0,300,0,'#52637a',g?'#820918':'#171a26','#050307'))
+ if(g)box(-248,-51,496,349,hair)
+ oval(0,-69,249,276,hair)
+ let skin=c.createRadialGradient(-117,53,10,-55,27,274)
+ ;['#ffe3cc','#c58e7a','#573847','#150e20'].forEach((a,i)=>skin.addColorStop(i/3,a))
+ oval(0,-18,212,222,skin)
+ glow(-160,-55,180,'#699ddb91');glow(174,68,124,'#ff3a1966')
+ for(let side of [-1,1]){
+ at(90*side,-14,1,side*(g?-.12:.14))
+ glow(0,0,107,g?'#060412ff':'#392033e8')
+ let b=sleep?.038:g? .67-.18*q:1-.94*Math.exp(-((q-.49)**2)/.002)
+ c.scale(1,b)
+ oval(0,0,63,62,grad(-22,-63,0,60,'#272033','#b2bfd3','#fff2dc'),5)
+ let u=g?-side*6:24*Math.tanh(14*(q-.73))
+ oval(u,3,27,31,grad(0,-23,0,30,ink,ink,g?'#c52511':'#507997'),3)
+ oval(u,2,17,21,'#000108');oval(u-9,-10,6,7,'white');oval(u+12,11,2,3,'#fff')
+ path('M-66 1 Q-61 -79 4 -65 Q50 -64 67 -8 Q52 -39 6 -50 Q-41 -58 -66 1',ink)
+ end()
+ at(93*side,-96,1,side*(g?-.16:.38));path('M-66 6 Q-6 -28 67 7 Q0 -5 -66 16',ink);end()
+ }
+ oval(0,60,21,13,grad(0,47,0,74,'#ffd2a7','#633740'))
+ if(g){
+ if(drop>0){
+ at(0,120,.52+.48*smile)
+ c.scale(1,.44+.56*smile+voice*.34)
+ path('M-171 -61 Q0 44 171 -61 Q0 99 -171 -61Z','#1b0208',14,'#6c0d1c')
+ path('M-170 -62 Q0 32 170 -62 Q0 79 -170 -62Z','#080409')
+ for(let i=-9;i<=9;i++){
+ let x=i*15,y=-11-44*(x/160)**2
+ at(x,y,1,-x/295)
+ path('M-7 0 L6 0 L5 '+(13+4*S(i*4))+' L-5 15Z',grad(0,0,0,15,'#86504b','#ffe5c1'),1,'#39111a')
+ end()}
+ for(let i of [-1,1]){at(0,0,1);c.scale(i,1);path('M128 -33 L151 -24 L144 -35 L178 -57 L165 -61 L191 -80 L153 -59Z','#58071a');end()}
+ end()}
+ if(drop<1){
+ at(146*drop,334*drop,1,drop*.52)
+ path('M-171 61 Q-15 15 171 61 L139 170 Q0 262 -139 170Z',grad(-150,60,135,95,'#798da9','#f6ebe0','#8c8092','#44303d'),3,'#382a36')
+ for(let j=0;j<3;j++){let d='M-141 '+(82+29*j)+' q141 38 282 0';path(d,null,9,'#34253652');path(d,null,3,'#fffef988')}
+ end()}
+ }else oval(0,123,sleep?18:33,sleep?2:12+S(q*6)*5+voice*28,ink,3,'#884336')
+ for(let j=-5;j<=5;j++){
+ let x=j*40,y=-216+Math.abs(j)*9
+ at(x,y,1,-j*.075+.025*S(t*3+j))
+ let h=Math.abs(j)>3?(g?540:163):105+24*S(j*43)
+ path('M-45 0 Q-26 -104 40 -48 Q65 22 19 '+h+' Q10 40 -45 0',grad(-40,0,42,0,'#0d101d','#263048','#0b0c17','#04050b'))
+ end()}
+ end()
+}
+
