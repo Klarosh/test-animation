@@ -1,0 +1,139 @@
+name: Render HQ (chunked)
+# True HQ: native Video comp 1080x1920, 30 fps, CRF 16, no upscaling.
+# Frames are split into chunks rendered in parallel on separate runners,
+# then stitched with ffmpeg. Chunks are rendered MUTED on purpose:
+# the kit comp contains voice+bed audio, and per-chunk audio slices
+# would gap at concat points. Mux Kai's final VO/music mix onto the
+# stitched silent MP4 afterwards (ffmpeg -map 0:v -map 1:a -c:v copy).
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: Folder under src/videos
+        required: true
+        default: 03_roblox_10s
+        type: string
+      total_frames:
+        description: Total frames to render (30 fps; 03_roblox_10s = 300)
+        required: true
+        default: '300'
+        type: string
+      chunk_frames:
+        description: Frames per chunk (150 = 5 s per runner; use 30 for a quick test)
+        required: true
+        default: '150'
+        type: string
+      crf:
+        description: H.264 CRF (16 = HQ final)
+        required: true
+        default: '16'
+        type: string
+      concurrency:
+        description: Remotion concurrency per runner
+        required: true
+        default: '2'
+        type: string
+permissions:
+  contents: read
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.make.outputs.matrix }}
+    steps:
+      - id: make
+        env:
+          EPISODE: ${{ inputs.episode }}
+          TOTAL: ${{ inputs.total_frames }}
+          CHUNK: ${{ inputs.chunk_frames }}
+          CRF: ${{ inputs.crf }}
+          CONC: ${{ inputs.concurrency }}
+        run: |
+          [[ "$EPISODE" =~ ^[a-zA-Z0-9_-]+$ ]] || { echo "bad episode"; exit 1; }
+          for v in "$TOTAL" "$CHUNK" "$CRF" "$CONC"; do
+            [[ "$v" =~ ^[0-9]+$ ]] || { echo "inputs must be numbers"; exit 1; }
+          done
+          [ "$TOTAL" -ge 1 ] && [ "$CHUNK" -ge 1 ] && [ "$CRF" -le 51 ] && [ "$CONC" -ge 1 ] && [ "$CONC" -le 8 ] || { echo "input out of range"; exit 1; }
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          total, chunk = int(os.environ["TOTAL"]), int(os.environ["CHUNK"])
+          chunks = [{"index": i, "start": s, "end": min(s + chunk, total) - 1}
+                    for i, s in enumerate(range(0, total, chunk))]
+          assert len(chunks) <= 64, "too many chunks (max 64); raise chunk_frames"
+          print("matrix=" + json.dumps({"include": chunks}))
+          PY
+  render-chunk:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    defaults:
+      run:
+        working-directory: animated-shorts-kit/animated-shorts-kit/code
+    env:
+      VIDEO: ${{ inputs.episode }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: animated-shorts-kit/animated-shorts-kit/code/package-lock.json
+      - name: Validate episode
+        run: |
+          [[ "$VIDEO" =~ ^[a-zA-Z0-9_-]+$ ]] && test -d "src/videos/$VIDEO"
+      - name: Install dependencies
+        run: npm ci
+      - name: Install render browser
+        run: npx remotion browser ensure
+      - name: Render HQ chunk ${{ matrix.index }} (frames ${{ matrix.start }}-${{ matrix.end }})
+        run: |
+          mkdir -p out
+          time npx remotion render src/index.ts Video \
+            "out/chunk-$(printf '%03d' ${{ matrix.index }}).mp4" \
+            --frames=${{ matrix.start }}-${{ matrix.end }} \
+            --gl=swangle --concurrency=${{ inputs.concurrency }} \
+            --codec=h264 --crf=${{ inputs.crf }} --muted --timeout=240000
+      - name: Save chunk
+        uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ matrix.index }}
+          path: animated-shorts-kit/animated-shorts-kit/code/out/chunk-*.mp4
+          if-no-files-found: error
+          retention-days: 3
+  stitch:
+    needs: render-chunk
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Download chunks
+        uses: actions/download-artifact@v4
+        with:
+          pattern: chunk-*
+          path: chunks
+          merge-multiple: true
+      - name: Stitch chunks in order
+        env:
+          TOTAL: ${{ inputs.total_frames }}
+        run: |
+          ls -la chunks
+          for f in $(ls chunks/chunk-*.mp4 | sort); do echo "file '$PWD/$f'"; done > list.txt
+          cat list.txt
+          ffmpeg -hide_banner -f concat -safe 0 -i list.txt -c copy final-hq-silent.mp4
+          ffprobe -v error -select_streams v:0 -count_frames \
+            -show_entries stream=width,height,r_frame_rate,nb_read_frames \
+            -show_entries format=duration,size -of default=noprint_wrappers=1 final-hq-silent.mp4
+          frames=$(ffprobe -v error -select_streams v:0 -count_frames \
+            -show_entries stream=nb_read_frames -of csv=p=0 final-hq-silent.mp4)
+          echo "stitched frames=$frames expected=$TOTAL"
+          [ "$frames" = "$TOTAL" ] || { echo "frame count mismatch"; exit 1; }
+      - name: Save final HQ video (silent, mux VO after)
+        uses: actions/upload-artifact@v4
+        with:
+          name: hq-${{ inputs.episode }}-${{ github.run_number }}
+          path: final-hq-silent.mp4
+          if-no-files-found: error
+          retention-days: 7
