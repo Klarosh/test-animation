@@ -36,7 +36,27 @@ jobs:
           cache-dependency-path: animated-shorts-kit/animated-shorts-kit/code/package-lock.json
       - name: Validate episode
         run: |
-          [[ "$VIDEO" =~ ^[a-zA-Z0-9_-]+$ ]] && test -d "src/videos/$VIDEO"
+          if [[ ! "$VIDEO" =~ ^[a-zA-Z0-9_-]+$ ]]; then
+            echo "::error::Episode must be a folder name or number."
+            exit 1
+          fi
+          episode_dir="$VIDEO"
+          if [[ ! -d "src/videos/$episode_dir" && "$VIDEO" =~ ^[0-9]+$ ]]; then
+            matches=()
+            for candidate in src/videos/"$VIDEO"_*/; do
+              [[ -d "$candidate" ]] && matches+=("${candidate%/}")
+            done
+            if [[ ${#matches[@]} -ne 1 ]]; then
+              echo "::error::Episode number '$VIDEO' must match exactly one folder under src/videos."
+              exit 1
+            fi
+            episode_dir="${matches[0]#src/videos/}"
+          fi
+          if [[ ! -d "src/videos/$episode_dir" ]]; then
+            echo "::error::No episode folder found for '$VIDEO' under src/videos."
+            exit 1
+          fi
+          echo "VIDEO=$episode_dir" >> "$GITHUB_ENV"
       - name: Install dependencies
         run: npm ci
       - name: Install render browser
